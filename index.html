@@ -32,7 +32,7 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 .rateD{background:#00e5ff;color:black;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
 .step{font-size:13px;opacity:.8;text-align:left;background:#0a0e1a;padding:10px;border-radius:10px;margin:10px 0}
 .warn{background:#ff9800;color:black;padding:10px;border-radius:10px;font-weight:bold;font-size:13px;margin:10px 0}
-.shareBtn{padding:10px 12px;border:none;border-radius:20px;font-weight:bold;font-size:13px;color:white;margin:3px 2px}
+.shareBtn{padding:12px 15px;border:none;border-radius:20px;font-weight:bold;font-size:14px;color:white;margin:3px 2px;width:90%}
 .tabBtn{padding:15px 0;width:48%;border:none;border-radius:15px;font-size:18px;font-weight:bold;margin:5px 1%;cursor:pointer}
 .tabActive{background:#ffd700;color:black}
 .tabInactive{background:#333;color:white}
@@ -47,13 +47,11 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <p>Chou & Paquito Main! Subscribe & Earn!</p>
 <span class="live">● <span id="online">1284</span> ONLINE</span>
 </div>
-
 <div style="padding:10px 15px 0">
 <button class="tabBtn tabActive" id="tabBtnCoins" onclick="showTab('coins')">🪙 COINS - $18</button>
 <button class="tabBtn tabInactive" id="tabBtnDiamond" onclick="showTab('diamond')">💎 DIAMOND</button>
 </div>
 
-<!-- ============ COINS PAGE ============ -->
 <div id="page-coins">
 <div class="card">
 <div class="rate">2000 Coins = $1 Dollar | 36000 Coins = $18 Dollar</div>
@@ -70,72 +68,61 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <button class="btn" onclick="login()">LOGIN - FREE 20 Coins</button>
 <p id="welcome" style="font-size:13px;opacity:.8">Get 20 Coins FREE on Login!</p>
 </div>
-
 <div class="card">
 <h2 style="margin:0">YouTube Tasks - Coins</h2>
-<div class="warn">NO CHEATING! You must open YouTube first. Wait 30 seconds to Claim!</div>
+<div class="warn">Share For Real! Click Share -> App Will Open -> Share -> Come Back & Claim!</div>
 <div class="step"><b>How to Claim:</b><br>1. Tap YouTube link & Subscribe / Like / Watch<br>2. Wait 30 seconds<br>3. Enter your YouTube Name & Tap Claim!</div>
 <input type="text" id="ytName" placeholder="Enter Your YouTube Name (Example: @YourName)">
-
 <div class="task">
 <b>1. Subscribe - The DocTor</b><br><small>Subscribe = 100 Coins</small><br>
 <a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','coins')">Open YouTube - Subscribe</a><br>
 <span id="timer-sub-coins" style="font-size:13px;color:#ffd700"></span><br>
 <button class="btn2" id="btn-sub-coins" onclick="claim('sub',100,'btn-sub-coins','coins')" disabled>Locked - Wait 30s - Claim 100 Coins</button>
 </div>
-
 <div class="task">
 <b>2. Like Video</b><br><small>Like = 10 Coins</small><br>
 <a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','coins')">Open YouTube - Like</a><br>
 <span id="timer-like-coins" style="font-size:13px;color:#ffd700"></span><br>
 <button class="btn2" id="btn-like-coins" onclick="claim('like',10,'btn-like-coins','coins')" disabled>Locked - Wait 30s - Claim 10 Coins</button>
 </div>
-
 <div class="task">
 <b>3. Watch Shorts</b><br><small>Watch Short = 50 Coins</small><br>
 <a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','coins')">Watch Shorts</a><br>
 <span id="timer-short-coins" style="font-size:13px;color:#ffd700"></span><br>
 <button class="btn2" id="btn-short-coins" onclick="claim('short',50,'btn-short-coins','coins')" disabled>Locked - Wait 30s - Claim 50 Coins</button>
 </div>
-
 <div class="task">
-<b>4. Share on WhatsApp</b><br><small>Share on WhatsApp = 20 Coins</small><br>
-<button class="shareBtn" style="background:#25D366" onclick="shareWA()">Share on WhatsApp</button>
-<button class="btn2" id="btn-shareWA-coins" onclick="claim('shareWA',20,'btn-shareWA-coins','coins')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
+<b>4. Share on WhatsApp - REAL SHARE</b><br><small>Share on WhatsApp = 20 Coins</small><br>
+<span id="shareStatus-shareWA-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share - WhatsApp Will Open!</span><br>
+<button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','coins','whatsapp')">📲 Share on WhatsApp Now</button><br>
+<button class="btn2" id="btn-shareWA-coins" onclick="claim('shareWA',20,'btn-shareWA-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button>
 </div>
-
 <div class="task">
-<b>5. Share on Facebook</b><br><small>Share on Facebook = 20 Coins</small><br>
-<button class="shareBtn" style="background:#1877F2" onclick="shareFB()">Share on Facebook</button>
-<button class="btn2" id="btn-shareFB-coins" onclick="claim('shareFB',20,'btn-shareFB-coins','coins')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
+<b>5. Share on Facebook - REAL SHARE</b><br><small>Share on Facebook = 20 Coins</small><br>
+<span id="shareStatus-shareFB-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share - Facebook Will Open!</span><br>
+<button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','coins','facebook')">📘 Share on Facebook Now</button><br>
+<button class="btn2" id="btn-shareFB-coins" onclick="claim('shareFB',20,'btn-shareFB-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button>
 </div>
-
 <div class="task">
-<b>6. Share on Instagram</b><br><small>Share on Instagram = 20 Coins</small><br>
-<button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareIG()">Share on Instagram</button>
-<button class="btn2" id="btn-shareIG-coins" onclick="claim('shareIG',20,'btn-shareIG-coins','coins')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
+<b>6. Share on Instagram - REAL SHARE</b><br><small>Share on Instagram = 20 Coins</small><br>
+<span id="shareStatus-shareIG-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share - Link Copy + Instagram Open!</span><br>
+<button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','coins','instagram')">📸 Share on Instagram Now</button><br>
+<button class="btn2" id="btn-shareIG-coins" onclick="claim('shareIG',20,'btn-shareIG-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button>
 </div>
-
-<p style="font-size:13px;opacity:.8">Complete All: <b>240 Coins</b> - Subscribe 100 + Like 10 + Short 50 + Share WA 20 + Share FB 20 + Share IG 20 + Login 20 = 240 Coins</p>
+<p style="font-size:13px;opacity:.8">Complete All: <b>240 Coins</b></p>
 <button class="btn" onclick="resetTasks('coins')" style="background:#333;color:white;font-size:14px;padding:10px">Reset Coin Tasks (For Test)</button>
 </div>
-
 <div class="card">
 <h2 style="margin:0">Withdraw Coins</h2>
 <p><b>36000 Coins = $18</b></p>
 <p style="font-size:13px;opacity:.8">Minimum Withdraw is $18</p>
-<select id="payMethod">
-<option value="UPI">UPI / GPay / PhonePe</option>
-<option value="PayPal">PayPal</option>
-<option value="Bank">Bank Transfer</option>
-</select>
+<select id="payMethod"><option value="UPI">UPI / GPay / PhonePe</option><option value="PayPal">PayPal</option><option value="Bank">Bank Transfer</option></select>
 <input type="text" id="payId" placeholder="Enter UPI ID / PayPal / Bank Account">
 <p id="withdrawMsg" style="color:#ffd700"></p>
 <button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">Withdraw $18 (36000 Coins)</button>
 </div>
 </div>
 
-<!-- ============ DIAMOND PAGE ============ -->
 <div id="page-diamond" class="hidden">
 <div class="card">
 <div class="rateD">1000 Diamond = Withdraw Diamond</div>
@@ -148,66 +135,57 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <button class="btnD" onclick="loginD()">LOGIN - FREE 10 Diamond</button>
 <p id="welcomeD" style="font-size:13px;opacity:.8">Get 10 Diamond FREE on Login!</p>
 </div>
-
 <div class="card">
 <h2 style="margin:0">YouTube Tasks - Diamond</h2>
-<div class="warn">NO CHEATING! You must open YouTube first. Wait 30 seconds to Claim!</div>
-<div class="step"><b>How to Claim:</b><br>1. Tap YouTube link & Subscribe / Like / Watch<br>2. Wait 30 seconds<br>3. Enter your YouTube Name & Tap Claim!</div>
+<div class="warn">Share For Real! Click Share -> App Will Open -> Share -> Come Back & Claim!</div>
 <input type="text" id="ytNameD" placeholder="Enter Your YouTube Name (Example: @YourName)">
-
 <div class="taskD">
 <b>1. Subscribe - The DocTor</b><br><small>Subscribe = 50 Diamond</small><br>
 <a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','diamond')">Open YouTube - Subscribe</a><br>
 <span id="timer-sub-diamond" style="font-size:13px;color:#00e5ff"></span><br>
 <button class="btn2" id="btn-sub-diamond" onclick="claim('sub',50,'btn-sub-diamond','diamond')" disabled>Locked - Wait 30s - Claim 50 Diamond</button>
 </div>
-
 <div class="taskD">
 <b>2. Like Video</b><br><small>Like = 5 Diamond</small><br>
 <a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','diamond')">Open YouTube - Like</a><br>
 <span id="timer-like-diamond" style="font-size:13px;color:#00e5ff"></span><br>
 <button class="btn2" id="btn-like-diamond" onclick="claim('like',5,'btn-like-diamond','diamond')" disabled>Locked - Wait 30s - Claim 5 Diamond</button>
 </div>
-
 <div class="taskD">
 <b>3. Watch Shorts</b><br><small>Watch Short = 25 Diamond</small><br>
 <a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','diamond')">Watch Shorts</a><br>
 <span id="timer-short-diamond" style="font-size:13px;color:#00e5ff"></span><br>
 <button class="btn2" id="btn-short-diamond" onclick="claim('short',25,'btn-short-diamond','diamond')" disabled>Locked - Wait 30s - Claim 25 Diamond</button>
 </div>
-
 <div class="taskD">
-<b>4. Share on WhatsApp</b><br><small>Share on WhatsApp = 10 Diamond</small><br>
-<button class="shareBtn" style="background:#25D366" onclick="shareWA()">Share on WhatsApp</button>
-<button class="btn2" id="btn-shareWA-diamond" onclick="claim('shareWA',10,'btn-shareWA-diamond','diamond')" style="background:#00c853;margin-top:5px">I Shared - Claim 10 Diamond</button>
+<b>4. Share on WhatsApp - REAL SHARE</b><br><small>Share on WhatsApp = 10 Diamond</small><br>
+<span id="shareStatus-shareWA-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share - WhatsApp Will Open!</span><br>
+<button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','diamond','whatsapp')">📲 Share on WhatsApp Now</button><br>
+<button class="btn2" id="btn-shareWA-diamond" onclick="claim('shareWA',10,'btn-shareWA-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button>
 </div>
-
 <div class="taskD">
-<b>5. Share on Facebook</b><br><small>Share on Facebook = 10 Diamond</small><br>
-<button class="shareBtn" style="background:#1877F2" onclick="shareFB()">Share on Facebook</button>
-<button class="btn2" id="btn-shareFB-diamond" onclick="claim('shareFB',10,'btn-shareFB-diamond','diamond')" style="background:#00c853;margin-top:5px">I Shared - Claim 10 Diamond</button>
+<b>5. Share on Facebook - REAL SHARE</b><br><small>Share on Facebook = 10 Diamond</small><br>
+<span id="shareStatus-shareFB-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share - Facebook Will Open!</span><br>
+<button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','diamond','facebook')">📘 Share on Facebook Now</button><br>
+<button class="btn2" id="btn-shareFB-diamond" onclick="claim('shareFB',10,'btn-shareFB-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button>
 </div>
-
 <div class="taskD">
-<b>6. Share on Instagram</b><br><small>Share on Instagram = 10 Diamond</small><br>
-<button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareIG()">Share on Instagram</button>
-<button class="btn2" id="btn-shareIG-diamond" onclick="claim('shareIG',10,'btn-shareIG-diamond','diamond')" style="background:#00c853;margin-top:5px">I Shared - Claim 10 Diamond</button>
+<b>6. Share on Instagram - REAL SHARE</b><br><small>Share on Instagram = 10 Diamond</small><br>
+<span id="shareStatus-shareIG-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share - Link Copy + Instagram Open!</span><br>
+<button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','diamond','instagram')">📸 Share on Instagram Now</button><br>
+<button class="btn2" id="btn-shareIG-diamond" onclick="claim('shareIG',10,'btn-shareIG-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button>
 </div>
-
 <p style="font-size:13px;opacity:.8">Complete All: <b>120 Diamond</b></p>
 <button class="btn" onclick="resetTasks('diamond')" style="background:#333;color:white;font-size:14px;padding:10px">Reset Diamond Tasks (For Test)</button>
 </div>
-
 <div class="card">
 <h2 style="margin:0">Withdraw Diamond</h2>
 <p><b>1000 Diamond = Withdraw</b></p>
-<p style="font-size:13px;opacity:.8">Minimum Withdraw is 1000 Diamond</p>
 <input type="text" id="mlbbId" placeholder="Enter MLBB ID (Example: 12345678)">
 <p id="withdrawMsgD" style="color:#00e5ff"></p>
 <button class="btnD" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdrawD()">Withdraw 1000 Diamond</button>
 </div>
 </div>
-
 <p style="opacity:.5;font-size:12px">© 2026 THE DocTor • 36000 Coins = $18 • 1000 Diamond = Withdraw</p>
 
 <script>
@@ -215,9 +193,9 @@ let bal = parseInt(localStorage.getItem('mizo_coins') || '0');
 let balD = parseInt(localStorage.getItem('mizo_diamond') || '0');
 let claimed = JSON.parse(localStorage.getItem('mizo_claimed') || '{}');
 let claimedD = JSON.parse(localStorage.getItem('mizo_claimed_d') || '{}');
+let shared = JSON.parse(localStorage.getItem('mizo_shared') || '{}');
 let savedName = localStorage.getItem('mizo_name') || '';
 let savedNameD = localStorage.getItem('mizo_name_d') || '';
-
 function showTab(tab){
   document.getElementById('page-coins').classList.toggle('hidden', tab!=='coins');
   document.getElementById('page-diamond').classList.toggle('hidden', tab!=='diamond');
@@ -232,6 +210,18 @@ function updateUI(){
   document.getElementById('progBar').style.width = Math.min(bal/36000*100,100) + '%';
   if(savedName){ document.getElementById('welcome').innerText = 'Welcome back! ' + savedName + ' | $' + (bal/2000).toFixed(2); document.getElementById('userName').value = savedName; }
   for(let k in claimed){ let b=document.getElementById('btn-'+k+'-coins'); if(b){ b.disabled=true; b.innerText='Done - Claimed'; } }
+  for(let k of ['shareWA','shareFB','shareIG']){
+    if(shared[k+'-coins']){
+      let b=document.getElementById('btn-'+k+'-coins'); let s=document.getElementById('shareStatus-'+k+'-coins');
+      if(b && !claimed[k]){ b.disabled=false; b.innerText=b.innerText.replace('Locked - Share First - ','Claim '); b.style.background='#00c853'; }
+      if(s) s.innerText='✅ Shared! Now Claim!';
+    }
+    if(shared[k+'-diamond']){
+      let b=document.getElementById('btn-'+k+'-diamond'); let s=document.getElementById('shareStatus-'+k+'-diamond');
+      if(b && !claimedD[k]){ b.disabled=false; b.innerText=b.innerText.replace('Locked - Share First - ','Claim '); b.style.background='#00c853'; }
+      if(s) s.innerText='✅ Shared! Now Claim!';
+    }
+  }
   document.getElementById('balD').innerText = balD;
   document.getElementById('progTextD').innerText = balD + ' / 1000';
   document.getElementById('progBarD').style.width = Math.min(balD/1000*100,100) + '%';
@@ -256,72 +246,40 @@ function loginD(){
 function startTimer(key,type){
   let btn = document.getElementById('btn-'+key+'-'+type);
   let timerEl = document.getElementById('timer-'+key+'-'+type);
-  let claimedObj = type==='coins' ? claimed : claimedD;
-  if(claimedObj[key]) return;
-  let sec = 30;
-  btn.disabled = true;
+  if((type==='coins'?claimed:claimedD)[key]) return;
+  let sec = 30; btn.disabled = true;
   timerEl.innerText = 'Please open YouTube & wait... ' + sec + 's';
-  let iv = setInterval(()=>{
-    sec--;
-    timerEl.innerText = 'Please wait... ' + sec + 's left';
-    if(sec<=0){
-      clearInterval(iv);
-      timerEl.innerText = 'You can Claim now!';
-      btn.disabled = false;
-      btn.innerText = btn.innerText.replace('Locked - Wait 30s - ','Claim ');
-    }
+  let iv = setInterval(()=>{ sec--; timerEl.innerText = 'Please wait... ' + sec + 's left';
+    if(sec<=0){ clearInterval(iv); timerEl.innerText = 'You can Claim now!'; btn.disabled = false; btn.innerText = btn.innerText.replace('Locked - Wait 30s - ','Claim '); }
   },1000);
 }
 function claim(key,amt,btnId,type){
   let yt = type==='coins' ? document.getElementById('ytName').value.trim() : document.getElementById('ytNameD').value.trim();
-  if(!yt){ alert('Please enter your YouTube Name first! Required for verification.'); return; }
+  if(!yt){ alert('Please enter your YouTube Name first!'); return; }
+  if(key.startsWith('share') && !shared[key+'-'+type]){ alert('Please Share First! Tap Share Button!'); return; }
   if(type==='coins'){
     if(claimed[key]){ alert('Already claimed!'); return; }
     claimed[key]=true; localStorage.setItem('mizo_claimed',JSON.stringify(claimed));
-    bal+=amt; localStorage.setItem('mizo_coins',bal);
-    showToast('+'+amt+' Coins');
+    bal+=amt; localStorage.setItem('mizo_coins',bal); showToast('+'+amt+' Coins');
   } else {
     if(claimedD[key]){ alert('Already claimed!'); return; }
     claimedD[key]=true; localStorage.setItem('mizo_claimed_d',JSON.stringify(claimedD));
-    balD+=amt; localStorage.setItem('mizo_diamond',balD);
-    showToast('+'+amt+' Diamond');
+    balD+=amt; localStorage.setItem('mizo_diamond',balD); showToast('+'+amt+' Diamond');
   }
   updateUI();
 }
-function shareWA(){
-  let txt = "THE DocTor YouTube Subscribe & Earn! 36000 Coins = $18! Join here: " + window.location.href;
-  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
-}
-function shareFB(){
-  let url = window.location.href;
-  window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url),"_blank");
-}
-function shareIG(){
-  let txt = "THE DocTor YouTube Subscribe & Earn! 36000 Coins = $18! Join: " + window.location.href;
-  navigator.clipboard.writeText(txt).then(()=>{ alert('Link copied! Now paste it on Instagram Story / Post / DM to Share!'); });
-  window.open("https://www.instagram.com/","_blank");
-}
-function withdraw(){
-  if(!savedName){ alert('Please Login first!'); return; }
-  let pay=document.getElementById('payId').value.trim();
-  if(!pay){ alert('Enter UPI ID / PayPal ID!'); return; }
-  if(bal < 36000){ document.getElementById('withdrawMsg').innerText='Not enough! You have '+bal+' / 36000 Coins. You need '+ (36000-bal) +' Coins more for $18!'; return; }
-  bal-=36000; localStorage.setItem('mizo_coins',bal);
-  let method=document.getElementById('payMethod').value;
-  document.getElementById('withdrawMsg').innerText='Withdraw Request Received! 36000 Coins = $18 will be checked & sent to '+method+' ('+pay+') within 24hrs. YouTube: '+document.getElementById('ytName').value;
-  showToast('$18 Withdraw Request!');
-  updateUI();
-}
-function withdrawD(){
-  if(!savedNameD){ alert('Please Login first!'); return; }
-  let mlbb=document.getElementById('mlbbId').value.trim();
-  if(!mlbb){ alert('Enter MLBB ID!'); return; }
-  if(balD < 1000){ document.getElementById('withdrawMsgD').innerText='Not enough! You have '+balD+' / 1000 Diamond. You need '+ (1000-balD) +' Diamond more!'; return; }
-  balD-=1000; localStorage.setItem('mizo_diamond',balD);
-  document.getElementById('withdrawMsgD').innerText='Withdraw Request Received! 1000 Diamond will be checked & sent to MLBB ID: '+mlbb+' within 24hrs. YouTube: '+document.getElementById('ytNameD').value;
-  showToast('1000 Diamond Withdraw Request!');
-  updateUI();
-}
-function resetTasks(type){
-  if(type==='coins'){ claimed={}; localStorage.setItem('mizo_claimed','{}'); }
-  else { claimedD={}; localSto
+function shareReal(key,type,platform){
+  let link = window.location.href;
+  let text = "🔥 THE DocTor YouTube Subscribe & Earn! 36000 Coins = $18! Join here: " + link;
+  let statusEl = document.getElementById('shareStatus-'+key+'-'+type);
+  let btnEl = document.getElementById('btn-'+key+'-'+type);
+  function unlock(){
+    shared[key+'-'+type]=true; localStorage.setItem('mizo_shared',JSON.stringify(shared));
+    if(statusEl) statusEl.innerText='✅ Shared! Now go back & Claim!';
+    if(btnEl){ btnEl.disabled=false; btnEl.innerText=btnEl.innerText.replace('Locked - Share First - ','Claim '); btnEl.style.background='#00c853'; }
+    showToast('Shared! Now Claim!');
+  }
+  if(platform==='whatsapp'){
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+  } else if(platform==='facebook'){
+    window.open("htt
