@@ -13,6 +13,7 @@ body{margin:0;font-family:'Segoe UI',Arial;background:#070b18;color:white;text-a
 .card{background:linear-gradient(145deg,#1a2033,#222a4a);margin:15px;padding:20px;border-radius:20px;border:1px solid #333f6b}
 .balance{font-size:32px;color:#ffd700;font-weight:bold}
 .balanceD{font-size:32px;color:#00e5ff;font-weight:bold}
+.balanceDaily{font-size:32px;color:#00ff88;font-weight:bold}
 .convertBox{display:flex;gap:8px;justify-content:center;margin:12px 0}
 .convertBox div{flex:1;background:#0f1430;padding:12px 5px;border-radius:15px;border:1px solid #444}
 .convertBox b{font-size:20px;display:block}
@@ -20,36 +21,67 @@ body{margin:0;font-family:'Segoe UI',Arial;background:#070b18;color:white;text-a
 input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;background:#0a0e1a;color:white;margin:8px 0;font-size:16px;text-align:center}
 .btn{background:linear-gradient(90deg,#ffd700,#ff8c00);color:black;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0}
 .btnD{background:linear-gradient(90deg,#00e5ff,#00b0ff);color:black;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0}
+.btnDaily{background:linear-gradient(90deg,#00ff88,#00c853);color:black;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0}
 .btn2{background:#ff0000;color:white;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;font-size:13px}
 .btn2:disabled{background:#555;color:#aaa}
 .task{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;border-left:4px solid #ff0000;text-align:left}
 .taskD{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;border-left:4px solid #00e5ff;text-align:left}
+.taskDaily{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;border-left:4px solid #00ff88;text-align:left}
+.taskAds{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;border-left:4px solid #ffd700;text-align:left}
 .ytBtn{background:#ff0000;color:white;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;display:inline-block;text-decoration:none;margin:5px 0}
 .ytBtnD{background:#00b0ff;color:white;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;display:inline-block;text-decoration:none;margin:5px 0}
+.ytBtnDaily{background:#00c853;color:white;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;display:inline-block;text-decoration:none;margin:5px 0}
 .live{background:#00c853;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
 .toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00c853;padding:12px 20px;border-radius:20px;font-weight:bold;display:none;z-index:99}
 .rate{background:#ffd700;color:black;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
 .rateD{background:#00e5ff;color:black;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
+.rateDaily{background:#00ff88;color:black;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
 .step{font-size:13px;opacity:.8;text-align:left;background:#0a0e1a;padding:10px;border-radius:10px;margin:10px 0}
 .warn{background:#ff9800;color:black;padding:10px;border-radius:10px;font-weight:bold;font-size:13px;margin:10px 0}
+.daily{background:#00c853;color:white;padding:10px;border-radius:10px;font-weight:bold;font-size:14px;margin:10px 0}
 .shareBtn{padding:12px 15px;border:none;border-radius:20px;font-weight:bold;font-size:14px;color:white;margin:3px 2px;width:90%}
-.tabBtn{padding:15px 0;width:48%;border:none;border-radius:15px;font-size:18px;font-weight:bold;margin:5px 1%;cursor:pointer}
+.adsBtn{background:linear-gradient(90deg,#ffd700,#ff8c00);color:black;padding:14px;border:none;border-radius:20px;font-weight:bold;font-size:16px;width:95%;margin:5px 0}
+.adsBtn:disabled{background:#555;color:#aaa}
+.tabBtn{padding:14px 0;width:31%;border:none;border-radius:15px;font-size:15px;font-weight:bold;margin:5px 0.5%;cursor:pointer}
 .tabActive{background:#ffd700;color:black}
+.tabActiveD{background:#00e5ff;color:black}
+.tabActiveDaily{background:#00ff88;color:black}
 .tabInactive{background:#333;color:white}
 .hidden{display:none}
+.adModal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:999;display:none;justify-content:center;align-items:center;padding:15px}
+.adBox{background:white;color:black;width:100%;max-width:400px;border-radius:20px;overflow:hidden;text-align:center}
+.adHeader{background:#ff0000;color:white;padding:8px;font-size:12px;font-weight:bold}
+.adContent{padding:20px 15px}
+.adTimer{font-size:40px;font-weight:bold;color:#ff0000}
 </style>
 </head>
 <body>
 <div id="toast" class="toast">+20 Coins</div>
+<div id="adModal" class="adModal">
+<div class="adBox">
+<div class="adHeader">📺 ADVERTISEMENT - Please Watch Full Ad!</div>
+<div class="adContent">
+<div style="font-size:50px">🎮</div>
+<h2 style="margin:5px 0">MLBB - New Hero!</h2>
+<p style="opacity:.7">Download MLBB Now! Chou Skin Free!</p>
+<div style="background:linear-gradient(90deg,#ff0000,#7b00ff);color:white;padding:15px;border-radius:15px;font-weight:bold">🔥 PLAY NOW - FREE DIAMOND!</div>
+<p style="font-size:12px;opacity:.6;margin:10px 0">Ad will close in...</p>
+<div class="adTimer" id="adTimer">15</div>
+<p style="font-size:12px;color:red;font-weight:bold">⚠️ Do NOT Close! Wait 15 Seconds!</p>
+<button id="adCloseBtn" onclick="claimAd()" disabled style="background:#555;color:#aaa;padding:12px 25px;border:none;border-radius:20px;font-weight:bold;font-size:15px;width:90%">Wait 15s...</button>
+</div>
+</div>
+</div>
 <div class="header">
 <div class="logo">🥋</div>
 <b>THE DocTor</b>
 <p>Chou & Paquito Main! Subscribe & Earn!</p>
 <span class="live">● <span id="online">1284</span> ONLINE</span>
 </div>
-<div style="padding:10px 15px 0">
+<div style="padding:10px 8px 0">
 <button class="tabBtn tabActive" id="tabBtnCoins" onclick="showTab('coins')">🪙 COINS - $18</button>
 <button class="tabBtn tabInactive" id="tabBtnDiamond" onclick="showTab('diamond')">💎 DIAMOND</button>
+<button class="tabBtn tabInactive" id="tabBtnDaily" onclick="showTab('daily')">📅 DAILY</button>
 </div>
 
 <div id="page-coins">
@@ -186,100 +218,39 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <button class="btnD" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdrawD()">Withdraw 1000 Diamond</button>
 </div>
 </div>
-<p style="opacity:.5;font-size:12px">© 2026 THE DocTor • 36000 Coins = $18 • 1000 Diamond = Withdraw</p>
 
-<script>
-let bal = parseInt(localStorage.getItem('mizo_coins') || '0');
-let balD = parseInt(localStorage.getItem('mizo_diamond') || '0');
-let claimed = JSON.parse(localStorage.getItem('mizo_claimed') || '{}');
-let claimedD = JSON.parse(localStorage.getItem('mizo_claimed_d') || '{}');
-let shared = JSON.parse(localStorage.getItem('mizo_shared') || '{}');
-let savedName = localStorage.getItem('mizo_name') || '';
-let savedNameD = localStorage.getItem('mizo_name_d') || '';
-function showTab(tab){
-  document.getElementById('page-coins').classList.toggle('hidden', tab!=='coins');
-  document.getElementById('page-diamond').classList.toggle('hidden', tab!=='diamond');
-  document.getElementById('tabBtnCoins').className = 'tabBtn ' + (tab==='coins' ? 'tabActive' : 'tabInactive');
-  document.getElementById('tabBtnDiamond').className = 'tabBtn ' + (tab==='diamond' ? 'tabActive' : 'tabInactive');
-}
-function updateUI(){
-  document.getElementById('bal').innerText = bal;
-  document.getElementById('cCoins').innerText = bal + ' Coins';
-  document.getElementById('cDollar').innerText = '$' + (bal/2000).toFixed(2);
-  document.getElementById('progText').innerText = bal + ' / 36000';
-  document.getElementById('progBar').style.width = Math.min(bal/36000*100,100) + '%';
-  if(savedName){ document.getElementById('welcome').innerText = 'Welcome back! ' + savedName + ' | $' + (bal/2000).toFixed(2); document.getElementById('userName').value = savedName; }
-  for(let k in claimed){ let b=document.getElementById('btn-'+k+'-coins'); if(b){ b.disabled=true; b.innerText='Done - Claimed'; } }
-  for(let k of ['shareWA','shareFB','shareIG']){
-    if(shared[k+'-coins']){
-      let b=document.getElementById('btn-'+k+'-coins'); let s=document.getElementById('shareStatus-'+k+'-coins');
-      if(b && !claimed[k]){ b.disabled=false; b.innerText=b.innerText.replace('Locked - Share First - ','Claim '); b.style.background='#00c853'; }
-      if(s) s.innerText='✅ Shared! Now Claim!';
-    }
-    if(shared[k+'-diamond']){
-      let b=document.getElementById('btn-'+k+'-diamond'); let s=document.getElementById('shareStatus-'+k+'-diamond');
-      if(b && !claimedD[k]){ b.disabled=false; b.innerText=b.innerText.replace('Locked - Share First - ','Claim '); b.style.background='#00c853'; }
-      if(s) s.innerText='✅ Shared! Now Claim!';
-    }
-  }
-  document.getElementById('balD').innerText = balD;
-  document.getElementById('progTextD').innerText = balD + ' / 1000';
-  document.getElementById('progBarD').style.width = Math.min(balD/1000*100,100) + '%';
-  if(savedNameD){ document.getElementById('welcomeD').innerText = 'Welcome back! ' + savedNameD + ' | ' + balD + ' Diamond'; document.getElementById('userNameD').value = savedNameD; }
-  for(let k in claimedD){ let b=document.getElementById('btn-'+k+'-diamond'); if(b){ b.disabled=true; b.innerText='Done - Claimed'; } }
-}
-function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>{ t.style.display='none'; },2000); }
-function login(){
-  let n=document.getElementById('userName').value.trim();
-  if(!n){ alert('Please enter your name!'); return; }
-  if(!savedName){ savedName=n; localStorage.setItem('mizo_name',n); bal+=20; localStorage.setItem('mizo_coins',bal); showToast('+20 Coins Login Bonus!'); }
-  else showToast('Already logged in! '+savedName);
-  updateUI();
-}
-function loginD(){
-  let n=document.getElementById('userNameD').value.trim();
-  if(!n){ alert('Please enter your name!'); return; }
-  if(!savedNameD){ savedNameD=n; localStorage.setItem('mizo_name_d',n); balD+=10; localStorage.setItem('mizo_diamond',balD); showToast('+10 Diamond Login Bonus!'); }
-  else showToast('Already logged in! '+savedNameD);
-  updateUI();
-}
-function startTimer(key,type){
-  let btn = document.getElementById('btn-'+key+'-'+type);
-  let timerEl = document.getElementById('timer-'+key+'-'+type);
-  if((type==='coins'?claimed:claimedD)[key]) return;
-  let sec = 30; btn.disabled = true;
-  timerEl.innerText = 'Please open YouTube & wait... ' + sec + 's';
-  let iv = setInterval(()=>{ sec--; timerEl.innerText = 'Please wait... ' + sec + 's left';
-    if(sec<=0){ clearInterval(iv); timerEl.innerText = 'You can Claim now!'; btn.disabled = false; btn.innerText = btn.innerText.replace('Locked - Wait 30s - ','Claim '); }
-  },1000);
-}
-function claim(key,amt,btnId,type){
-  let yt = type==='coins' ? document.getElementById('ytName').value.trim() : document.getElementById('ytNameD').value.trim();
-  if(!yt){ alert('Please enter your YouTube Name first!'); return; }
-  if(key.startsWith('share') && !shared[key+'-'+type]){ alert('Please Share First! Tap Share Button!'); return; }
-  if(type==='coins'){
-    if(claimed[key]){ alert('Already claimed!'); return; }
-    claimed[key]=true; localStorage.setItem('mizo_claimed',JSON.stringify(claimed));
-    bal+=amt; localStorage.setItem('mizo_coins',bal); showToast('+'+amt+' Coins');
-  } else {
-    if(claimedD[key]){ alert('Already claimed!'); return; }
-    claimedD[key]=true; localStorage.setItem('mizo_claimed_d',JSON.stringify(claimedD));
-    balD+=amt; localStorage.setItem('mizo_diamond',balD); showToast('+'+amt+' Diamond');
-  }
-  updateUI();
-}
-function shareReal(key,type,platform){
-  let link = window.location.href;
-  let text = "🔥 THE DocTor YouTube Subscribe & Earn! 36000 Coins = $18! Join here: " + link;
-  let statusEl = document.getElementById('shareStatus-'+key+'-'+type);
-  let btnEl = document.getElementById('btn-'+key+'-'+type);
-  function unlock(){
-    shared[key+'-'+type]=true; localStorage.setItem('mizo_shared',JSON.stringify(shared));
-    if(statusEl) statusEl.innerText='✅ Shared! Now go back & Claim!';
-    if(btnEl){ btnEl.disabled=false; btnEl.innerText=btnEl.innerText.replace('Locked - Share First - ','Claim '); btnEl.style.background='#00c853'; }
-    showToast('Shared! Now Claim!');
-  }
-  if(platform==='whatsapp'){
-    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
-  } else if(platform==='facebook'){
-    window.open("htt
+<!-- DAILY PAGE - THAR! A HRAN! -->
+<div id="page-daily" class="hidden">
+<div class="card">
+<div class="rateDaily">📅 DAILY TASKS - Reset Every Day!</div>
+<h2 style="margin:0;color:#00ff88">Daily Rewards</h2>
+<div class="balanceDaily"><span id="balDailyCoins">0</span> Coins Today</div>
+<div style="font-size:20px;color:#00e5ff;font-weight:bold"><span id="balDailyDiamond">0</span> Diamond Today</div>
+<p style="font-size:13px;opacity:.8">Today: <span id="todayDate"></span> | Ads: <span id="adsLeft">10</span> Left Today!</p>
+<input type="text" id="userNameDaily" placeholder="Enter Your Name / YouTube Name"><br>
+<button class="btnDaily" onclick="loginDaily()">DAILY LOGIN - FREE 20 Coins + 10 Diamond</button>
+<p id="welcomeDaily" style="font-size:13px;opacity:.8">Get Daily Login Every Day!</p>
+</div>
+
+<div class="card">
+<h2 style="margin:0;color:#ffd700">📺 Watch Ads - Earn Coins!</h2>
+<div class="daily">1 Ads = 10 Coins | Ni 1 ah Ads 10 Chiah! | Total 100 Coins Nitin!</div>
+<div class="step"><b>How to Earn:</b><br>1. Tap Watch Ad<br>2. Ad 15 Seconds En Zawh<br>3. Claim 10 Coins!<br>4. Ads 10 zawh ah naktuk ah a thar leh ang!</div>
+<p>Ads Watched Today: <b><span id="adsWatched">0</span> / 10</b></p>
+<div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="adsBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
+<p style="font-size:13px;opacity:.8">Ads Remaining: <b><span id="adsRemain">10</span></b> | Earned Today: <b><span id="adsEarned">0</span> Coins</b></p>
+<div class="taskAds"><b>📺 AD 1</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn1" onclick="watchAd(1)">▶️ Watch Ad 1 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 2</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn2" onclick="watchAd(2)">▶️ Watch Ad 2 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 3</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn3" onclick="watchAd(3)">▶️ Watch Ad 3 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 4</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn4" onclick="watchAd(4)">▶️ Watch Ad 4 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 5</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn5" onclick="watchAd(5)">▶️ Watch Ad 5 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 6</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn6" onclick="watchAd(6)">▶️ Watch Ad 6 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 7</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn7" onclick="watchAd(7)">▶️ Watch Ad 7 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 8</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn8" onclick="watchAd(8)">▶️ Watch Ad 8 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 9</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn9" onclick="watchAd(9)">▶️ Watch Ad 9 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 10</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn10" onclick="watchAd(10)">▶️ Watch Ad 10 - Earn 10 Coins</button></div>
+</div>
+
+<div class="card">
+<h2 style="margin:0">📅 Daily Tasks - Watch Shorts & More</h2>
+<div class="daily">Nitin Ti Leh Theih! Naktu
