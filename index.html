@@ -27,6 +27,7 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 .rate{background:#ffd700;color:black;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
 .step{font-size:13px;opacity:.8;text-align:left;background:#0a0e1a;padding:10px;border-radius:10px;margin:10px 0}
 .warn{background:#ff9800;color:black;padding:10px;border-radius:10px;font-weight:bold;font-size:13px;margin:10px 0}
+.shareBtn{padding:10px 12px;border:none;border-radius:20px;font-weight:bold;font-size:13px;color:white;margin:3px 2px}
 </style>
 </head>
 <body>
@@ -39,15 +40,14 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 </div>
 
 <div class="card">
-<div class="rate">2000 Coins = 50 Diamond = $1 Dollar</div>
+<div class="rate">2000 Coins = $1 Dollar | 30000 Coins = $15 Dollar</div>
 <h2 style="margin:0;color:#ffd700">Your Balance</h2>
 <div class="balance"><span id="bal">0</span> Coins</div>
 <div class="convertBox">
 <div><small>COINS</small><b id="cCoins">0</b></div>
-<div><small>DIAMOND</small><b id="cDiamond">0</b></div>
 <div><small>DOLLAR</small><b id="cDollar">$0.00</b></div>
 </div>
-<p>Progress: <span id="progText">0 / 2000</span> Coins to $1</p>
+<p>Progress: <span id="progText">0 / 30000</span> Coins to $15</p>
 <div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
 <input type="text" id="userName" placeholder="Enter Your Name / YouTube Name">
 <br>
@@ -83,29 +83,42 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 </div>
 
 <div class="task">
-<b>4. Share on WhatsApp</b><br><small>Share = 20 Coins</small><br>
-<button class="btn2" id="btn-share" onclick="shareWA()">Share on WhatsApp</button>
-<button class="btn2" id="btn-shareClaim" onclick="claim('share',20,'btn-shareClaim')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
+<b>4. Share on WhatsApp</b><br><small>Share on WhatsApp = 20 Coins</small><br>
+<button class="shareBtn" style="background:#25D366" onclick="shareWA()">Share on WhatsApp</button>
+<button class="btn2" id="btn-shareWA" onclick="claim('shareWA',20,'btn-shareWA')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
 </div>
 
-<p style="font-size:13px;opacity:.8">Complete All: <b>200 Coins</b> - Subscribe 100 + Like 10 + Short 50 + Share 20 + Login 20 = 200 Coins</p>
+<div class="task">
+<b>5. Share on Facebook</b><br><small>Share on Facebook = 20 Coins</small><br>
+<button class="shareBtn" style="background:#1877F2" onclick="shareFB()">Share on Facebook</button>
+<button class="btn2" id="btn-shareFB" onclick="claim('shareFB',20,'btn-shareFB')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
+</div>
+
+<div class="task">
+<b>6. Share on Instagram</b><br><small>Share on Instagram = 20 Coins</small><br>
+<button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareIG()">Share on Instagram</button>
+<button class="btn2" id="btn-shareIG" onclick="claim('shareIG',20,'btn-shareIG')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
+</div>
+
+<p style="font-size:13px;opacity:.8">Complete All: <b>240 Coins</b> - Subscribe 100 + Like 10 + Short 50 + Share WA 20 + Share FB 20 + Share IG 20 + Login 20 = 240 Coins</p>
 <button class="btn" onclick="resetTasks()" style="background:#333;color:white;font-size:14px;padding:10px">Reset Tasks (For Test)</button>
 </div>
 
 <div class="card">
 <h2 style="margin:0">Withdraw</h2>
-<p><b>2000 Coins = 50 Diamond = $1</b></p>
+<p><b>30000 Coins = $15</b></p>
+<p style="font-size:13px;opacity:.8">Minimum Withdraw is $15</p>
 <select id="payMethod">
-<option value="UPI">UPI / GPay / PhonePe - Dollar</option>
-<option value="PayPal">PayPal - Dollar</option>
-<option value="MLBB ID">MLBB ID - Diamond 50</option>
+<option value="UPI">UPI / GPay / PhonePe</option>
+<option value="PayPal">PayPal</option>
+<option value="Bank">Bank Transfer</option>
 </select>
-<input type="text" id="payId" placeholder="Enter UPI ID / PayPal / MLBB ID">
+<input type="text" id="payId" placeholder="Enter UPI ID / PayPal / Bank Account">
 <p id="withdrawMsg" style="color:#ffd700"></p>
-<button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">Withdraw $1 (2000 Coins)</button>
+<button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">Withdraw $15 (30000 Coins)</button>
 <button class="btn" style="background:#333;color:white;font-size:14px" onclick="withdrawAll()">Withdraw All</button>
 </div>
-<p style="opacity:.5;font-size:12px">© 2026 THE DocTor • 2000 Coins = 50 Diamond = $1</p>
+<p style="opacity:.5;font-size:12px">© 2026 THE DocTor • 30000 Coins = $15</p>
 
 <script>
 let bal = parseInt(localStorage.getItem('mizo_coins') || '0');
@@ -114,11 +127,10 @@ let savedName = localStorage.getItem('mizo_name') || '';
 function updateUI(){
   document.getElementById('bal').innerText = bal;
   document.getElementById('cCoins').innerText = bal + ' Coins';
-  document.getElementById('cDiamond').innerText = Math.floor(bal/40) + ' Diamond';
   document.getElementById('cDollar').innerText = '$' + (bal/2000).toFixed(2);
-  document.getElementById('progText').innerText = bal + ' / 2000';
-  document.getElementById('progBar').style.width = Math.min(bal/2000*100,100) + '%';
-  if(savedName){ document.getElementById('welcome').innerText = 'Welcome back! ' + savedName + ' | $' + (bal/2000).toFixed(2) + ' | ' + Math.floor(bal/40) + ' Diamond'; document.getElementById('userName').value = savedName; }
+  document.getElementById('progText').innerText = bal + ' / 30000';
+  document.getElementById('progBar').style.width = Math.min(bal/30000*100,100) + '%';
+  if(savedName){ document.getElementById('welcome').innerText = 'Welcome back! ' + savedName + ' | $' + (bal/2000).toFixed(2); document.getElementById('userName').value = savedName; }
   for(let k in claimed){ let b=document.getElementById('btn-'+k); if(b){ b.disabled=true; b.innerText='Done - Claimed'; } }
 }
 function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>{ t.style.display='none'; },2000); }
@@ -157,29 +169,37 @@ function claim(key,amt,btnId){
   updateUI();
 }
 function shareWA(){
-  let txt = "THE DocTor YouTube Subscribe & Earn! 2000 Coins = 50 Diamond = $1! Join here: " + window.location.href;
+  let txt = "THE DocTor YouTube Subscribe & Earn! 30000 Coins = $15! Join here: " + window.location.href;
   window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+}
+function shareFB(){
+  let url = window.location.href;
+  window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url),"_blank");
+}
+function shareIG(){
+  let txt = "THE DocTor YouTube Subscribe & Earn! 30000 Coins = $15! Join: " + window.location.href;
+  navigator.clipboard.writeText(txt).then(()=>{ alert('Link copied! Now paste it on Instagram Story / Post / DM to Share!'); });
+  window.open("https://www.instagram.com/","_blank");
 }
 function withdraw(){
   if(!savedName){ alert('Please Login first!'); return; }
   let pay=document.getElementById('payId').value.trim();
-  if(!pay){ alert('Enter UPI ID / MLBB ID!'); return; }
-  if(bal < 2000){ document.getElementById('withdrawMsg').innerText='Not enough! You have '+bal+' / 2000 Coins. You need '+ (2000-bal) +' Coins more for $1!'; return; }
-  bal-=2000; localStorage.setItem('mizo_coins',bal);
+  if(!pay){ alert('Enter UPI ID / PayPal ID!'); return; }
+  if(bal < 30000){ document.getElementById('withdrawMsg').innerText='Not enough! You have '+bal+' / 30000 Coins. You need '+ (30000-bal) +' Coins more for $15!'; return; }
+  bal-=30000; localStorage.setItem('mizo_coins',bal);
   let method=document.getElementById('payMethod').value;
-  document.getElementById('withdrawMsg').innerText='Withdraw Request Received! 2000 Coins = 50 Diamond = $1 will be checked & sent to '+method+' ('+pay+') within 24hrs. YouTube: '+document.getElementById('ytName').value;
-  showToast('$1 Withdraw Request!');
+  document.getElementById('withdrawMsg').innerText='Withdraw Request Received! 30000 Coins = $15 will be checked & sent to '+method+' ('+pay+') within 24hrs. YouTube: '+document.getElementById('ytName').value;
+  showToast('$15 Withdraw Request!');
   updateUI();
 }
 function withdrawAll(){
-  if(bal < 2000){ alert('You need 2000 Coins first!'); return; }
+  if(bal < 30000){ alert('You need 30000 Coins first for $15!'); return; }
   let pay=document.getElementById('payId').value.trim();
   if(!pay){ alert('Enter UPI ID!'); return; }
   let dollars = Math.floor(bal/2000);
   let used = dollars*2000;
-  let diamonds = dollars*50;
   bal-=used; localStorage.setItem('mizo_coins',bal);
-  document.getElementById('withdrawMsg').innerText='$'+dollars+' = '+diamonds+' Diamond Withdraw Request! Will be checked & sent to '+pay+'!';
+  document.getElementById('withdrawMsg').innerText='$'+dollars+' Withdraw Request! Will be checked & sent to '+pay+'!';
   showToast('$'+dollars+' Withdraw!');
   updateUI();
 }
