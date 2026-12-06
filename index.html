@@ -3,88 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MLBB EARN - Free Diamonds</title>
+<title>MIZO EARN - YouTube Earn</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial;background:#070b18;color:white;text-align:center;padding-bottom:30px}
-.header{background:linear-gradient(90deg,#ff0055,#7b00ff,#00c6ff);padding:25px 10px}
-.logo{font-size:55px;background:linear-gradient(180deg,#ffd700,#ff8c00);width:90px;height:90px;line-height:90px;border-radius:50%;margin:0 auto 10px;border:3px solid white;box-shadow:0 0 25px #ffd700}
+.header{background:linear-gradient(90deg,#ff0000,#ff4444,#7b00ff);padding:25px 10px}
+.logo{font-size:55px;background:red;width:90px;height:90px;line-height:90px;border-radius:50%;margin:0 auto 10px;border:3px solid white;box-shadow:0 0 25px red}
 .header b{font-size:28px;letter-spacing:2px}
 .card{background:linear-gradient(145deg,#1a2033,#222a4a);margin:15px;padding:20px;border-radius:20px;border:1px solid #333f6b}
-.balance{font-size:34px;color:#ffd700;font-weight:bold}
-input{padding:14px;width:92%;border-radius:12px;border:2px solid #444;background:#0a0e1a;color:white;margin:10px 0;font-size:16px;text-align:center}
+.balance{font-size:32px;color:#ffd700;font-weight:bold}
+.convertBox{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.convertBox div{flex:1;background:#0f1430;padding:12px 5px;border-radius:15px;border:1px solid #444}
+.convertBox b{font-size:20px;display:block}
+.convertBox small{opacity:.7}
+input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;background:#0a0e1a;color:white;margin:8px 0;font-size:16px;text-align:center}
 .btn{background:linear-gradient(90deg,#ffd700,#ff8c00);color:black;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0}
-.btn2{background:#00c853;color:white;padding:10px 20px;border:none;border-radius:20px;font-weight:bold}
+.btn2{background:#ff0000;color:white;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;font-size:13px}
 .btn2:disabled{background:#555;color:#aaa}
-.task{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #ffd700;text-align:left}
+.task{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;border-left:4px solid #ff0000;text-align:left}
+.ytBtn{background:#ff0000;color:white;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;display:inline-block;text-decoration:none;margin:5px 0}
 .live{background:#00c853;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00c853;padding:12px 20px;border-radius:20px;font-weight:bold;display:none;z-index:99;box-shadow:0 5px 20px black}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00c853;padding:12px 20px;border-radius:20px;font-weight:bold;display:none;z-index:99}
+.rate{background:#ffd700;color:black;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
+.step{font-size:13px;opacity:.8;text-align:left;background:#0a0e1a;padding:10px;border-radius:10px;margin:10px 0}
 </style>
 </head>
 <body>
-<div id="toast" class="toast">+10 💎</div>
+<div id="toast" class="toast">+400 🪙</div>
 <div class="header">
-<div class="logo">💎</div>
-<b>MLBB EARN</b>
-<p>⭐ Mizoram's No.1 Diamond Earning App ⭐</p>
+<div class="logo">▶️</div>
+<b>MIZO EARN</b>
+<p>⭐ YouTube Subscribe + Like + Short En = Coins! ⭐</p>
 <span class="live">● <span id="online">1284</span> ONLINE</span>
 </div>
 
 <div class="card">
-<h2 style="margin:0;color:#ffd700">🎁 FREE DIAMONDS 🎁</h2>
-<p id="welcome" style="opacity:.8">Tasks ti la, Diamonds la rawh!</p>
-<div class="balance"><span id="bal">0</span> <span style="font-size:16px;color:white">Diamonds 💎</span></div>
-<p>Progress: <span id="progText">0 / 500</span> 💎</p>
+<div class="rate">🪙 2000 Coins = 💎 50 Diamond = 💵 $1 Dollar</div>
+<h2 style="margin:0;color:#ffd700">💰 I Balance</h2>
+<div class="balance"><span id="bal">0</span> Coins 🪙</div>
+<div class="convertBox">
+<div><small>🪙 COINS</small><b id="cCoins">0</b></div>
+<div><small>💎 DIAMOND</small><b id="cDiamond">0</b></div>
+<div><small>💵 DOLLAR</small><b id="cDollar">$0.00</b></div>
+</div>
+<p>Progress: <span id="progText">0 / 2000</span> Coins = $1 thlen nan</p>
 <div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
-<input type="text" id="mlbbId" placeholder="🎮 MLBB ID dah rawh">
+<input type="text" id="userName" placeholder="👤 I hming / YouTube hming dah rawh">
 <br>
-<button class="btn" onclick="login()">🎮 LOGIN NOW</button>
-<p style="font-size:12px;opacity:.6">Login veleh 10 Diamonds FREE!</p>
+<button class="btn" onclick="login()">🎮 LOGIN - FREE 400 🪙</button>
+<p id="welcome" style="font-size:13px;opacity:.8">Login veleh 400 Coins FREE! ( = 10 Diamond )</p>
 </div>
 
 <div class="card">
-<h2 style="margin:0">📋 Daily Tasks</h2>
-<div class="task"><div><b>📺 Video En</b><br><small>30 sec en = 10 💎</small></div><button class="btn2" id="btn-video" onclick="claim('video',10,'btn-video')">Claim</button></div>
-<div class="task"><div><b>👥 Thian Invite</b><br><small>Mi 1 invite = 50 💎</small></div><button class="btn2" id="btn-invite" onclick="claim('invite',50,'btn-invite')">Claim</button></div>
-<div class="task"><div><b>✅ Daily Login</b><br><small>Nitin login = 5 💎</small></div><button class="btn2" id="btn-login" onclick="claim('loginTask',5,'btn-login')">Claim</button></div>
-<div class="task"><div><b>📱 App Download</b><br><small>App download = 100 💎</small></div><button class="btn2" id="btn-app" onclick="claim('app',100,'btn-app')">Claim</button></div>
+<h2 style="margin:0">▶️ YouTube Tasks - Coins Hlawhna</h2>
+<div class="step">📝 <b>Tih dan:</b><br>1. YouTube link hmet la<br>2. Subscribe + Like + Short en zo la<br>3. Hetah lo kir leh la, Claim hmet rawh!</div>
+
+<div class="task">
+<b>1. 🔴 YouTube Subscribe</b><br><small>Channel Subscribe = 800 🪙 (20 💎)</small><br>
+<a class="ytBtn" href="https://youtube.com/@I_CHANNEL_HMING" target="_blank">▶️ YouTube ah lut - Subscribe</a><br>
+<button class="btn2" id="btn-sub" onclick="claim('sub',800,'btn-sub')">✅ Subscribe ka ti zo - Claim 800 🪙</button>
+</div>
+
+<div class="task">
+<b>2. 👍 Video Like</b><br><small>Video Like = 400 🪙 (10 💎)</small><br>
+<a class="ytBtn" href="https://youtube.com/@I_CHANNEL_HMING" target="_blank">▶️ Video Like tur - YouTube</a><br>
+<button class="btn2" id="btn-like" onclick="claim('like',400,'btn-like')">✅ Like ka ti zo - Claim 400 🪙</button>
+</div>
+
+<div class="task">
+<b>3. 🎬 Shorts En Zawh</b><br><small>Short 1 en zawh = 400 🪙 (10 💎)</small><br>
+<a class="ytBtn" href="https://youtube.com/@I_CHANNEL_HMING/shorts" target="_blank">▶️ Shorts En - YouTube</a><br>
+<button class="btn2" id="btn-short" onclick="claim('short',400,'btn-short')">✅ Short ka en zo - Claim 400 🪙</button>
+</div>
+
+<div class="task">
+<b>4. 💬 Comment</b><br><small>Video ah Comment = 400 🪙 (10 💎)</small><br>
+<a class="ytBtn" href="https://youtube.com/@I_CHANNEL_HMING" target="_blank">▶️ Comment tur - YouTube</a><br>
+<button class="btn2" id="btn-comment" onclick="claim('comment',400,'btn-comment')">✅ Comment ka ti zo - Claim 400 🪙</button>
+</div>
+
+<div class="task">
+<b>5. 📣 WhatsApp Share</b><br><small>Share 1 = 400 🪙</small><br>
+<button class="btn2" id="btn-share" onclick="shareWA()">📣 WhatsApp Share</button>
+<button class="btn2" id="btn-shareClaim" onclick="claim('share',400,'btn-shareClaim')" style="background:#00c853;margin-top:5px">✅ Share ka ti zo - Claim</button>
+</div>
+
+<p style="font-size:13px;opacity:.8">A vaiin i tih zawh chuan: 800+400+400+400+400 = <b>2400 🪙 = 60 💎 = $1.20</b> i hmu nghal!</p>
 <button class="btn" onclick="resetTasks()" style="background:#333;color:white;font-size:14px;padding:10px">🔄 Tasks Reset (Test nan)</button>
 </div>
 
 <div class="card">
-<h2 style="margin:0">🏆 Top Earners</h2>
-<p>🥇 Remruatpuia - 2,500 💎</p>
-<p>🥈 Lalremruati - 1,800 💎</p>
-<p>🥉 Vanlalruata - 1,200 💎</p>
-</div>
-
-<div class="card">
-<h2 style="margin:0">💎 Withdraw</h2>
-<p>Minimum: 500 Diamonds</p>
+<h2 style="margin:0">💵 Withdraw</h2>
+<p><b>2000 🪙 = 50 💎 = $1</b></p>
+<select id="payMethod">
+<option value="UPI">🇮🇳 UPI / GPay / PhonePe - Dollar</option>
+<option value="PayPal">🌍 PayPal - Dollar</option>
+<option value="MLBB ID">💎 MLBB ID - Diamond 50</option>
+</select>
+<input type="text" id="payId" placeholder="UPI ID / PayPal / MLBB ID dah rawh">
 <p id="withdrawMsg" style="color:#ffd700"></p>
-<button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">💸 Withdraw Now</button>
+<button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">💸 Withdraw $1 (2000 🪙)</button>
+<button class="btn" style="background:#333;color:white;font-size:14px" onclick="withdrawAll()">💸 A vaiin Withdraw</button>
 </div>
-<p style="opacity:.5;font-size:12px">© 2026 MLBB EARN • Made in Mizoram ❤️</p>
+<p style="opacity:.5;font-size:12px">© 2026 MIZO EARN • 2000 🪙 = 50 💎 = $1 • YouTube Tasks Only</p>
 
 <script>
-let bal = parseInt(localStorage.getItem('mlbb_bal') || '0');
-let claimed = JSON.parse(localStorage.getItem('mlbb_claimed') || '{}');
-let savedId = localStorage.getItem('mlbb_id') || '';
-
+let bal = parseInt(localStorage.getItem('mizo_coins') || '0');
+let claimed = JSON.parse(localStorage.getItem('mizo_claimed') || '{}');
+let savedName = localStorage.getItem('mizo_name') || '';
 function updateUI(){
   document.getElementById('bal').innerText = bal;
-  document.getElementById('progText').innerText = bal + ' / 500';
-  document.getElementById('progBar').style.width = Math.min(bal/500*100,100) + '%';
-  if(savedId) document.getElementById('welcome').innerText = 'Welcome back! ID: ' + savedId + ' 👋';
-  if(savedId) document.getElementById('mlbbId').value = savedId;
-  // claimed buttons disable
+  document.getElementById('cCoins').innerText = bal + ' 🪙';
+  document.getElementById('cDiamond').innerText = Math.floor(bal/40) + ' 💎';
+  document.getElementById('cDollar').innerText = '$' + (bal/2000).toFixed(2);
+  document.getElementById('progText').innerText = bal + ' / 2000';
+  document.getElementById('progBar').style.width = Math.min(bal/2000*100,100) + '%';
+  if(savedName){ document.getElementById('welcome').innerText = 'Welcome back! ' + savedName + ' 👋 | $' + (bal/2000).toFixed(2) + ' | ' + Math.floor(bal/40) + ' 💎'; document.getElementById('userName').value = savedName; }
   for(let k in claimed){ let b=document.getElementById('btn-'+k); if(b){ b.disabled=true; b.innerText='✓ Done'; } }
 }
-function showToast(msg){
-  let t=document.getElementById('toast'); t.innerText=msg; t.style.display='block';
-  setTimeout(()=>{ t.style.display='none'; },2000);
-}
+function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>{ t.style.display='none'; },2000); }
 function login(){
-  let id=document.getElementById('mlbbId').value.trim();
-  if(!id){ alert('MLBB ID dah phawt rawh!'); return; }
-  if(!
+  let n=document.getElementById('userName').value.trim();
+  if(!n){ alert('I hming dah phawt rawh!'); return; }
+  if(!savedName){ savedName=n; localStorage.setItem('mizo_name',n); bal+=400; localStorage.setItem('mizo_coins',bal); showToast('+400 🪙 Login Bonus!'); }
+  else showToast('I login tawh! '+savedName);
+  updateUI();
+}
+function claim(key,amt,btnId){
+  if(claimed[key]){ alert('I claim tawh!'); return; }
+  claimed[key]=true; localStorage.setItem('mizo_claimed',JSON.stringify(claimed));
+  bal+=amt; localStorage.setItem('mizo_coins',bal);
+  showToast('+'+amt+' 🪙 = '+Math.floor(amt/40)+' 💎');
+  updateUI();
+}
+function shareWA(){
+  let txt = "MIZO EARN ah Coins khawl la, 2000 Coins = 50 Diamond = $1! Ka link ah lut rawh: " + window.location.href;
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+}
+function withdraw(){
+  if(!savedName){ alert('Login phawt rawh!'); return; }
+  let pay=document.getElementById('payId').value.trim();
+  if(!pay){ alert('UPI ID / MLBB ID dah rawh!'); return; }
+  if(bal < 2000){ document.getElementById('withdrawMsg').innerText='❌ A la tlem! '+bal+' / 2000 🪙 i la nei. $1 thlen nan '+ (2000-bal) +' 🪙 i la mamawh!'; return; }
+  bal-=2000; localStorage.setItem('mizo_coins',bal);
+  let method=document.getElementById('payMethod').value;
+  document.getElementById('withdrawMsg').innerText='✅ Withdraw Success! 2000 🪙 = 50 💎 = $1 chu '+method+' ('+pay+') ah thawn a ni ang! 24hrs chhungin a lut ang.';
+  showToast('✅ $1 Withdraw!');
+  updateUI();
+}
+function withdrawAll(){
+  if(bal < 2000){ alert('2000 🪙 i tlin phawt a ngai!'); return; }
+  let pay=document.getElementById('payId').value.trim();
+  if(!pay){ alert('UPI ID dah rawh!'); return; }
+  let dollars = Math.floor(bal/2000);
+  let used = dollars*2000;
+  let diamonds = dollars*50;
+  bal-=used; localStorage.setItem('mizo_coins',bal);
+  document.getElementById('withdrawMsg').innerText='✅ $'+dollars+' = '+diamonds+' 💎 Withdraw Success! '+pay+' ah thawn a ni ang!';
+  showToast('✅ $'+dollars+' Withdraw!');
+  updateUI();
+}
+function resetTasks(){ claimed={}; localStorage.setItem('mizo_claimed','{}'); location.reload(); }
+setInterval(()=>{ document.getElementById('online').innerText = 1200 + Math.floor(Math.random()*200); },3000);
+updateUI();
+</script>
+</body>
+</html>
