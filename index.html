@@ -89,138 +89,52 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <div class="rate">2000 Coins = $1 Dollar | 36000 Coins = $18 Dollar</div>
 <h2 style="margin:0;color:#ffd700">Your Coin Balance</h2>
 <div class="balance"><span id="bal">0</span> Coins</div>
-<div class="convertBox">
-<div><small>COINS</small><b id="cCoins">0</b></div>
-<div><small>DOLLAR</small><b id="cDollar">$0.00</b></div>
-</div>
+<div class="convertBox"><div><small>COINS</small><b id="cCoins">0</b></div><div><small>DOLLAR</small><b id="cDollar">$0.00</b></div></div>
 <p>Progress: <span id="progText">0 / 36000</span> Coins to $18</p>
 <div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
-<input type="text" id="userName" placeholder="Enter Your Name / YouTube Name">
-<br>
+<input type="text" id="userName" placeholder="Enter Your Name / YouTube Name"><br>
 <button class="btn" onclick="login()">LOGIN - FREE 20 Coins</button>
 <p id="welcome" style="font-size:13px;opacity:.8">Get 20 Coins FREE on Login!</p>
 </div>
 <div class="card">
 <h2 style="margin:0">YouTube Tasks - Coins</h2>
 <div class="warn">Share For Real! Click Share -> App Will Open -> Share -> Come Back & Claim!</div>
-<div class="step"><b>How to Claim:</b><br>1. Tap YouTube link & Subscribe / Like / Watch<br>2. Wait 30 seconds<br>3. Enter your YouTube Name & Tap Claim!</div>
 <input type="text" id="ytName" placeholder="Enter Your YouTube Name (Example: @YourName)">
-<div class="task">
-<b>1. Subscribe - The DocTor</b><br><small>Subscribe = 100 Coins</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','coins')">Open YouTube - Subscribe</a><br>
-<span id="timer-sub-coins" style="font-size:13px;color:#ffd700"></span><br>
-<button class="btn2" id="btn-sub-coins" onclick="claim('sub',100,'btn-sub-coins','coins')" disabled>Locked - Wait 30s - Claim 100 Coins</button>
+<div class="task"><b>1. Subscribe - The DocTor</b><br><small>Subscribe = 100 Coins</small><br><a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','coins')">Open YouTube - Subscribe</a><br><span id="timer-sub-coins" style="font-size:13px;color:#ffd700"></span><br><button class="btn2" id="btn-sub-coins" onclick="claim('sub',100,'btn-sub-coins','coins')" disabled>Locked - Wait 30s - Claim 100 Coins</button></div>
+<div class="task"><b>2. Like Video</b><br><small>Like = 10 Coins</small><br><a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','coins')">Open YouTube - Like</a><br><span id="timer-like-coins" style="font-size:13px;color:#ffd700"></span><br><button class="btn2" id="btn-like-coins" onclick="claim('like',10,'btn-like-coins','coins')" disabled>Locked - Wait 30s - Claim 10 Coins</button></div>
+<div class="task"><b>3. Watch Shorts</b><br><small>Watch Short = 50 Coins</small><br><a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','coins')">Watch Shorts</a><br><span id="timer-short-coins" style="font-size:13px;color:#ffd700"></span><br><button class="btn2" id="btn-short-coins" onclick="claim('short',50,'btn-short-coins','coins')" disabled>Locked - Wait 30s - Claim 50 Coins</button></div>
+<div class="task"><b>4. Share on WhatsApp</b><br><small>20 Coins</small><br><span id="shareStatus-shareWA-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share!</span><br><button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','coins','whatsapp')">📲 Share on WhatsApp Now</button><br><button class="btn2" id="btn-shareWA-coins" onclick="claim('shareWA',20,'btn-shareWA-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button></div>
+<div class="task"><b>5. Share on Facebook</b><br><small>20 Coins</small><br><span id="shareStatus-shareFB-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share!</span><br><button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','coins','facebook')">📘 Share on Facebook Now</button><br><button class="btn2" id="btn-shareFB-coins" onclick="claim('shareFB',20,'btn-shareFB-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button></div>
+<div class="task"><b>6. Share on Instagram</b><br><small>20 Coins</small><br><span id="shareStatus-shareIG-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share!</span><br><button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','coins','instagram')">📸 Share on Instagram Now</button><br><button class="btn2" id="btn-shareIG-coins" onclick="claim('shareIG',20,'btn-shareIG-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button></div>
 </div>
-<div class="task">
-<b>2. Like Video</b><br><small>Like = 10 Coins</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','coins')">Open YouTube - Like</a><br>
-<span id="timer-like-coins" style="font-size:13px;color:#ffd700"></span><br>
-<button class="btn2" id="btn-like-coins" onclick="claim('like',10,'btn-like-coins','coins')" disabled>Locked - Wait 30s - Claim 10 Coins</button>
-</div>
-<div class="task">
-<b>3. Watch Shorts</b><br><small>Watch Short = 50 Coins</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','coins')">Watch Shorts</a><br>
-<span id="timer-short-coins" style="font-size:13px;color:#ffd700"></span><br>
-<button class="btn2" id="btn-short-coins" onclick="claim('short',50,'btn-short-coins','coins')" disabled>Locked - Wait 30s - Claim 50 Coins</button>
-</div>
-<div class="task">
-<b>4. Share on WhatsApp - REAL SHARE</b><br><small>Share on WhatsApp = 20 Coins</small><br>
-<span id="shareStatus-shareWA-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share - WhatsApp Will Open!</span><br>
-<button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','coins','whatsapp')">📲 Share on WhatsApp Now</button><br>
-<button class="btn2" id="btn-shareWA-coins" onclick="claim('shareWA',20,'btn-shareWA-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button>
-</div>
-<div class="task">
-<b>5. Share on Facebook - REAL SHARE</b><br><small>Share on Facebook = 20 Coins</small><br>
-<span id="shareStatus-shareFB-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share - Facebook Will Open!</span><br>
-<button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','coins','facebook')">📘 Share on Facebook Now</button><br>
-<button class="btn2" id="btn-shareFB-coins" onclick="claim('shareFB',20,'btn-shareFB-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button>
-</div>
-<div class="task">
-<b>6. Share on Instagram - REAL SHARE</b><br><small>Share on Instagram = 20 Coins</small><br>
-<span id="shareStatus-shareIG-coins" style="font-size:12px;color:#ffd700">Step 1: Click Share - Link Copy + Instagram Open!</span><br>
-<button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','coins','instagram')">📸 Share on Instagram Now</button><br>
-<button class="btn2" id="btn-shareIG-coins" onclick="claim('shareIG',20,'btn-shareIG-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button>
-</div>
-<p style="font-size:13px;opacity:.8">Complete All: <b>240 Coins</b></p>
-<button class="btn" onclick="resetTasks('coins')" style="background:#333;color:white;font-size:14px;padding:10px">Reset Coin Tasks (For Test)</button>
-</div>
-<div class="card">
-<h2 style="margin:0">Withdraw Coins</h2>
-<p><b>36000 Coins = $18</b></p>
-<p style="font-size:13px;opacity:.8">Minimum Withdraw is $18</p>
-<select id="payMethod"><option value="UPI">UPI / GPay / PhonePe</option><option value="PayPal">PayPal</option><option value="Bank">Bank Transfer</option></select>
-<input type="text" id="payId" placeholder="Enter UPI ID / PayPal / Bank Account">
-<p id="withdrawMsg" style="color:#ffd700"></p>
-<button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">Withdraw $18 (36000 Coins)</button>
-</div>
+<div class="card"><h2 style="margin:0">Withdraw Coins</h2><p><b>36000 Coins = $18</b></p><select id="payMethod"><option value="UPI">UPI / GPay / PhonePe</option><option value="PayPal">PayPal</option><option value="Bank">Bank Transfer</option></select><input type="text" id="payId" placeholder="Enter UPI ID / PayPal / Bank Account"><p id="withdrawMsg" style="color:#ffd700"></p><button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">Withdraw $18 (36000 Coins)</button></div>
 </div>
 
-<div id="page-diamond" class="hidden">
+<div id="page-diamond" style="display:none">
 <div class="card">
 <div class="rateD">1000 Diamond = Withdraw Diamond</div>
 <h2 style="margin:0;color:#00e5ff">Your Diamond Balance</h2>
 <div class="balanceD"><span id="balD">0</span> Diamond</div>
 <p>Progress: <span id="progTextD">0 / 1000</span> Diamond to Withdraw</p>
 <div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBarD" style="background:#00e5ff;width:0%;height:12px;transition:0.5s"></div></div>
-<input type="text" id="userNameD" placeholder="Enter Your Name / YouTube Name">
-<br>
+<input type="text" id="userNameD" placeholder="Enter Your Name / YouTube Name"><br>
 <button class="btnD" onclick="loginD()">LOGIN - FREE 10 Diamond</button>
 <p id="welcomeD" style="font-size:13px;opacity:.8">Get 10 Diamond FREE on Login!</p>
 </div>
 <div class="card">
 <h2 style="margin:0">YouTube Tasks - Diamond</h2>
-<div class="warn">Share For Real! Click Share -> App Will Open -> Share -> Come Back & Claim!</div>
 <input type="text" id="ytNameD" placeholder="Enter Your YouTube Name (Example: @YourName)">
-<div class="taskD">
-<b>1. Subscribe - The DocTor</b><br><small>Subscribe = 50 Diamond</small><br>
-<a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','diamond')">Open YouTube - Subscribe</a><br>
-<span id="timer-sub-diamond" style="font-size:13px;color:#00e5ff"></span><br>
-<button class="btn2" id="btn-sub-diamond" onclick="claim('sub',50,'btn-sub-diamond','diamond')" disabled>Locked - Wait 30s - Claim 50 Diamond</button>
+<div class="taskD"><b>1. Subscribe - The DocTor</b><br><small>50 Diamond</small><br><a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','diamond')">Open YouTube - Subscribe</a><br><span id="timer-sub-diamond" style="font-size:13px;color:#00e5ff"></span><br><button class="btn2" id="btn-sub-diamond" onclick="claim('sub',50,'btn-sub-diamond','diamond')" disabled>Locked - Wait 30s - Claim 50 Diamond</button></div>
+<div class="taskD"><b>2. Like Video</b><br><small>5 Diamond</small><br><a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','diamond')">Open YouTube - Like</a><br><span id="timer-like-diamond" style="font-size:13px;color:#00e5ff"></span><br><button class="btn2" id="btn-like-diamond" onclick="claim('like',5,'btn-like-diamond','diamond')" disabled>Locked - Wait 30s - Claim 5 Diamond</button></div>
+<div class="taskD"><b>3. Watch Shorts</b><br><small>25 Diamond</small><br><a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','diamond')">Watch Shorts</a><br><span id="timer-short-diamond" style="font-size:13px;color:#00e5ff"></span><br><button class="btn2" id="btn-short-diamond" onclick="claim('short',25,'btn-short-diamond','diamond')" disabled>Locked - Wait 30s - Claim 25 Diamond</button></div>
+<div class="taskD"><b>4. Share on WhatsApp</b><br><small>10 Diamond</small><br><span id="shareStatus-shareWA-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share!</span><br><button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','diamond','whatsapp')">📲 Share on WhatsApp Now</button><br><button class="btn2" id="btn-shareWA-diamond" onclick="claim('shareWA',10,'btn-shareWA-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button></div>
+<div class="taskD"><b>5. Share on Facebook</b><br><small>10 Diamond</small><br><span id="shareStatus-shareFB-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share!</span><br><button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','diamond','facebook')">📘 Share on Facebook Now</button><br><button class="btn2" id="btn-shareFB-diamond" onclick="claim('shareFB',10,'btn-shareFB-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button></div>
+<div class="taskD"><b>6. Share on Instagram</b><br><small>10 Diamond</small><br><span id="shareStatus-shareIG-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share!</span><br><button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','diamond','instagram')">📸 Share on Instagram Now</button><br><button class="btn2" id="btn-shareIG-diamond" onclick="claim('shareIG',10,'btn-shareIG-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button></div>
 </div>
-<div class="taskD">
-<b>2. Like Video</b><br><small>Like = 5 Diamond</small><br>
-<a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','diamond')">Open YouTube - Like</a><br>
-<span id="timer-like-diamond" style="font-size:13px;color:#00e5ff"></span><br>
-<button class="btn2" id="btn-like-diamond" onclick="claim('like',5,'btn-like-diamond','diamond')" disabled>Locked - Wait 30s - Claim 5 Diamond</button>
-</div>
-<div class="taskD">
-<b>3. Watch Shorts</b><br><small>Watch Short = 25 Diamond</small><br>
-<a class="ytBtnD" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','diamond')">Watch Shorts</a><br>
-<span id="timer-short-diamond" style="font-size:13px;color:#00e5ff"></span><br>
-<button class="btn2" id="btn-short-diamond" onclick="claim('short',25,'btn-short-diamond','diamond')" disabled>Locked - Wait 30s - Claim 25 Diamond</button>
-</div>
-<div class="taskD">
-<b>4. Share on WhatsApp - REAL SHARE</b><br><small>Share on WhatsApp = 10 Diamond</small><br>
-<span id="shareStatus-shareWA-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share - WhatsApp Will Open!</span><br>
-<button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','diamond','whatsapp')">📲 Share on WhatsApp Now</button><br>
-<button class="btn2" id="btn-shareWA-diamond" onclick="claim('shareWA',10,'btn-shareWA-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button>
-</div>
-<div class="taskD">
-<b>5. Share on Facebook - REAL SHARE</b><br><small>Share on Facebook = 10 Diamond</small><br>
-<span id="shareStatus-shareFB-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share - Facebook Will Open!</span><br>
-<button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','diamond','facebook')">📘 Share on Facebook Now</button><br>
-<button class="btn2" id="btn-shareFB-diamond" onclick="claim('shareFB',10,'btn-shareFB-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button>
-</div>
-<div class="taskD">
-<b>6. Share on Instagram - REAL SHARE</b><br><small>Share on Instagram = 10 Diamond</small><br>
-<span id="shareStatus-shareIG-diamond" style="font-size:12px;color:#00e5ff">Step 1: Click Share - Link Copy + Instagram Open!</span><br>
-<button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','diamond','instagram')">📸 Share on Instagram Now</button><br>
-<button class="btn2" id="btn-shareIG-diamond" onclick="claim('shareIG',10,'btn-shareIG-diamond','diamond')" disabled>Locked - Share First - Claim 10 Diamond</button>
-</div>
-<p style="font-size:13px;opacity:.8">Complete All: <b>120 Diamond</b></p>
-<button class="btn" onclick="resetTasks('diamond')" style="background:#333;color:white;font-size:14px;padding:10px">Reset Diamond Tasks (For Test)</button>
-</div>
-<div class="card">
-<h2 style="margin:0">Withdraw Diamond</h2>
-<p><b>1000 Diamond = Withdraw</b></p>
-<input type="text" id="mlbbId" placeholder="Enter MLBB ID (Example: 12345678)">
-<p id="withdrawMsgD" style="color:#00e5ff"></p>
-<button class="btnD" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdrawD()">Withdraw 1000 Diamond</button>
-</div>
+<div class="card"><h2 style="margin:0">Withdraw Diamond</h2><p><b>1000 Diamond = Withdraw</b></p><input type="text" id="mlbbId" placeholder="Enter MLBB ID (Example: 12345678)"><p id="withdrawMsgD" style="color:#00e5ff"></p><button class="btnD" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdrawD()">Withdraw 1000 Diamond</button></div>
 </div>
 
-<!-- DAILY PAGE - THAR! A HRAN! -->
-<div id="page-daily" class="hidden">
+<div id="page-daily" style="display:none">
 <div class="card">
 <div class="rateDaily">📅 DAILY TASKS - Reset Every Day!</div>
 <h2 style="margin:0;color:#00ff88">Daily Rewards</h2>
@@ -231,26 +145,29 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <button class="btnDaily" onclick="loginDaily()">DAILY LOGIN - FREE 20 Coins + 10 Diamond</button>
 <p id="welcomeDaily" style="font-size:13px;opacity:.8">Get Daily Login Every Day!</p>
 </div>
-
 <div class="card">
 <h2 style="margin:0;color:#ffd700">📺 Watch Ads - Earn Coins!</h2>
 <div class="daily">1 Ads = 10 Coins | Ni 1 ah Ads 10 Chiah! | Total 100 Coins Nitin!</div>
-<div class="step"><b>How to Earn:</b><br>1. Tap Watch Ad<br>2. Ad 15 Seconds En Zawh<br>3. Claim 10 Coins!<br>4. Ads 10 zawh ah naktuk ah a thar leh ang!</div>
+<div class="step"><b>How to Earn:</b><br>1. Tap Watch Ad<br>2. Ad 15 Seconds En Zawh<br>3. Claim 10 Coins!</div>
 <p>Ads Watched Today: <b><span id="adsWatched">0</span> / 10</b></p>
 <div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="adsBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
 <p style="font-size:13px;opacity:.8">Ads Remaining: <b><span id="adsRemain">10</span></b> | Earned Today: <b><span id="adsEarned">0</span> Coins</b></p>
-<div class="taskAds"><b>📺 AD 1</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn1" onclick="watchAd(1)">▶️ Watch Ad 1 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 2</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn2" onclick="watchAd(2)">▶️ Watch Ad 2 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 3</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn3" onclick="watchAd(3)">▶️ Watch Ad 3 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 4</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn4" onclick="watchAd(4)">▶️ Watch Ad 4 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 5</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn5" onclick="watchAd(5)">▶️ Watch Ad 5 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 6</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn6" onclick="watchAd(6)">▶️ Watch Ad 6 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 7</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn7" onclick="watchAd(7)">▶️ Watch Ad 7 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 8</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn8" onclick="watchAd(8)">▶️ Watch Ad 8 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 9</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn9" onclick="watchAd(9)">▶️ Watch Ad 9 - Earn 10 Coins</button></div>
-<div class="taskAds"><b>📺 AD 10</b><br><small>Watch 15 sec = 10 Coins</small><br><button class="adsBtn" id="adBtn10" onclick="watchAd(10)">▶️ Watch Ad 10 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 1 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn1" onclick="watchAd(1)">▶️ Watch Ad 1 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 2 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn2" onclick="watchAd(2)">▶️ Watch Ad 2 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 3 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn3" onclick="watchAd(3)">▶️ Watch Ad 3 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 4 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn4" onclick="watchAd(4)">▶️ Watch Ad 4 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 5 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn5" onclick="watchAd(5)">▶️ Watch Ad 5 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 6 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn6" onclick="watchAd(6)">▶️ Watch Ad 6 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 7 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn7" onclick="watchAd(7)">▶️ Watch Ad 7 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 8 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn8" onclick="watchAd(8)">▶️ Watch Ad 8 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 9 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn9" onclick="watchAd(9)">▶️ Watch Ad 9 - Earn 10 Coins</button></div>
+<div class="taskAds"><b>📺 AD 10 - Watch & Earn 10 Coins</b><br><button class="adsBtn" id="adBtn10" onclick="watchAd(10)">▶️ Watch Ad 10 - Earn 10 Coins</button></div>
 </div>
-
 <div class="card">
-<h2 style="margin:0">📅 Daily Tasks - Watch Shorts & More</h2>
-<div class="daily">Nitin Ti Leh Theih! Naktu
+<h2 style="margin:0">📅 Daily Tasks</h2>
+<div class="daily">Nitin Ti Leh Theih! Naktuk ah a Reset ang!</div>
+<input type="text" id="ytNameDaily" placeholder="Enter Your YouTube Name">
+<div class="taskDaily"><b>1. Daily Watch Shorts</b><br><small>50 Coins + 25 Diamond</small><br><a class="ytBtnDaily" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','daily')">Watch Shorts</a><br><span id="timer-short-daily" style="font-size:13px;color:#00ff88"></span><br><button class="btn2" id="btn-short-daily" onclick="claimDaily('short')" disabled>Locked - Wait 30s - Claim 50 Coins + 25 Diamond</button></div>
+<div class="taskDaily"><b>2. Daily Like</b><br><small>10 Coins + 5 Diamond</small><br><a class="ytBtnDaily" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','daily')">Open YouTube - Like</a><br><span id="timer-like-daily" style="font-size:13px;color:#00ff88"></span><br><button class="btn2" id="btn-like-daily" onclick="claimDaily('like')" disabled>Locked - Wait 30s - Claim 10 Coins + 5 Diamond</button></div>
+<div class="taskDaily"><b>3. Daily Subscribe Check</b><br><small>100 Coins + 50 Diamond</small><br><a class="ytBtnDaily" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','daily')">Open YouTube - Subscribe</a><br><span id="timer-sub-daily" style="font-size:13px;color:#00ff88"></span><br><button class="btn2" id="btn-sub-daily" onclick="claimDaily('sub')" disabled>Locked - Wait 30s - Claim 100 Coins + 50 Diamond</button></div>
+<div class="taskDaily"><b>4
