@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MIZO EARN - The DocTor</title>
+<title>THE DocTor - Earn Coins</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial;background:#070b18;color:white;text-align:center;padding-bottom:30px}
@@ -32,64 +32,64 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <div id="toast" class="toast">+400 🪙</div>
 <div class="header">
 <div class="logo">🥋</div>
-<b>THE ĐocTor</b>
-<p>⭐ Chou & Paquito Main! Subscribe la, Coins hlawh rawh! ⭐</p>
+<b>THE DocTor</b>
+<p>⭐ Chou & Paquito Main! Subscribe & Earn Coins! ⭐</p>
 <span class="live">● <span id="online">1284</span> ONLINE</span>
 </div>
 
 <div class="card">
 <div class="rate">🪙 2000 Coins = 💎 50 Diamond = 💵 $1 Dollar</div>
-<h2 style="margin:0;color:#ffd700">💰 I Balance</h2>
+<h2 style="margin:0;color:#ffd700">💰 Your Balance</h2>
 <div class="balance"><span id="bal">0</span> Coins 🪙</div>
 <div class="convertBox">
 <div><small>🪙 COINS</small><b id="cCoins">0</b></div>
 <div><small>💎 DIAMOND</small><b id="cDiamond">0</b></div>
 <div><small>💵 DOLLAR</small><b id="cDollar">$0.00</b></div>
 </div>
-<p>Progress: <span id="progText">0 / 2000</span> Coins = $1 thlen nan</p>
+<p>Progress: <span id="progText">0 / 2000</span> Coins to $1</p>
 <div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
-<input type="text" id="userName" placeholder="👤 I hming / YouTube hming dah rawh">
+<input type="text" id="userName" placeholder="👤 Enter Your Name / YouTube Name">
 <br>
 <button class="btn" onclick="login()">🎮 LOGIN - FREE 400 🪙</button>
-<p id="welcome" style="font-size:13px;opacity:.8">Login veleh 400 Coins FREE! ( = 10 Diamond )</p>
+<p id="welcome" style="font-size:13px;opacity:.8">Get 400 Coins FREE on Login! ( = 10 Diamond )</p>
 </div>
 
 <div class="card">
-<h2 style="margin:0">▶️ YouTube Tasks - The ĐocTor</h2>
-<div class="step">📝 <b>Tih dan:</b><br>1. YouTube link hmet la<br>2. Subscribe + Like + Short en zo la<br>3. Hetah lo kir leh la, Claim hmet rawh!</div>
+<h2 style="margin:0">▶️ YouTube Tasks - The DocTor</h2>
+<div class="step">📝 <b>How to do:</b><br>1. Tap YouTube link<br>2. Subscribe + Like + Watch Short<br>3. Come back here & Tap Claim!</div>
 
 <div class="task">
-<b>1. 🔴 YouTube Subscribe - The ĐocTor</b><br><small>Subscribe = 800 🪙 (20 💎)</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank">▶️ Subscribe - The ĐocTor</a><br>
-<button class="btn2" id="btn-sub" onclick="claim('sub',800,'btn-sub')">✅ Subscribe ka ti zo - Claim 800 🪙</button>
+<b>1. 🔴 Subscribe - The DocTor</b><br><small>Subscribe = 800 🪙 (20 💎)</small><br>
+<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank">▶️ Subscribe - The DocTor</a><br>
+<button class="btn2" id="btn-sub" onclick="claim('sub',800,'btn-sub')">✅ I Subscribed - Claim 800 🪙</button>
 </div>
 
 <div class="task">
-<b>2. 👍 Video Like - Chou & Paquito</b><br><small>Like = 400 🪙 (10 💎)</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank">▶️ Video Like - YouTube</a><br>
-<button class="btn2" id="btn-like" onclick="claim('like',400,'btn-like')">✅ Like ka ti zo - Claim 400 🪙</button>
+<b>2. 👍 Like Video - Chou & Paquito</b><br><small>Like = 400 🪙 (10 💎)</small><br>
+<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank">▶️ Like Video - YouTube</a><br>
+<button class="btn2" id="btn-like" onclick="claim('like',400,'btn-like')">✅ I Liked - Claim 400 🪙</button>
 </div>
 
 <div class="task">
-<b>3. 🎬 Shorts En Zawh</b><br><small>Short 1 en zawh = 400 🪙 (10 💎)</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank">▶️ Shorts En - The ĐocTor</a><br>
-<button class="btn2" id="btn-short" onclick="claim('short',400,'btn-short')">✅ Short ka en zo - Claim 400 🪙</button>
+<b>3. 🎬 Watch Shorts</b><br><small>Watch 1 Short = 400 🪙 (10 💎)</small><br>
+<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank">▶️ Watch Shorts - The DocTor</a><br>
+<button class="btn2" id="btn-short" onclick="claim('short',400,'btn-short')">✅ I Watched - Claim 400 🪙</button>
 </div>
 
 <div class="task">
-<b>4. 💬 Comment</b><br><small>Video ah Comment = 400 🪙 (10 💎)</small><br>
+<b>4. 💬 Comment</b><br><small>Comment on Video = 400 🪙 (10 💎)</small><br>
 <a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank">▶️ Comment - YouTube</a><br>
-<button class="btn2" id="btn-comment" onclick="claim('comment',400,'btn-comment')">✅ Comment ka ti zo - Claim 400 🪙</button>
+<button class="btn2" id="btn-comment" onclick="claim('comment',400,'btn-comment')">✅ I Commented - Claim 400 🪙</button>
 </div>
 
 <div class="task">
-<b>5. 📣 WhatsApp Share</b><br><small>Share 1 = 400 🪙</small><br>
-<button class="btn2" id="btn-share" onclick="shareWA()">📣 WhatsApp Share</button>
-<button class="btn2" id="btn-shareClaim" onclick="claim('share',400,'btn-shareClaim')" style="background:#00c853;margin-top:5px">✅ Share ka ti zo - Claim</button>
+<b>5. 📣 Share on WhatsApp</b><br><small>Share 1 = 400 🪙</small><br>
+<button class="btn2" id="btn-share" onclick="shareWA()">📣 Share on WhatsApp</button>
+<button class="btn2" id="btn-shareClaim" onclick="claim('share',400,'btn-shareClaim')" style="background:#00c853;margin-top:5px">✅ I Shared - Claim</button>
 </div>
 
-<p style="font-size:13px;opacity:.8">A vaiin i tih zawh chuan: <b>2400 🪙 = 60 💎 = $1.20</b> i hmu nghal!</p>
-<button class="btn" onclick="resetTasks()" style="background:#333;color:white;font-size:14px;padding:10px">🔄 Tasks Reset (Test nan)</button>
+<p style="font-size:13px;opacity:.8">Complete All: <b>2400 🪙 = 60 💎 = $1.20</b> You Get!</p>
+<button class="btn" onclick="resetTasks()" style="background:#333;color:white;font-size:14px;padding:10px">🔄 Reset Tasks (For Test)</button>
 </div>
 
 <div class="card">
@@ -100,12 +100,12 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <option value="PayPal">🌍 PayPal - Dollar</option>
 <option value="MLBB ID">💎 MLBB ID - Diamond 50</option>
 </select>
-<input type="text" id="payId" placeholder="UPI ID / PayPal / MLBB ID dah rawh">
+<input type="text" id="payId" placeholder="Enter UPI ID / PayPal / MLBB ID">
 <p id="withdrawMsg" style="color:#ffd700"></p>
 <button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">💸 Withdraw $1 (2000 🪙)</button>
-<button class="btn" style="background:#333;color:white;font-size:14px" onclick="withdrawAll()">💸 A vaiin Withdraw</button>
+<button class="btn" style="background:#333;color:white;font-size:14px" onclick="withdrawAll()">💸 Withdraw All</button>
 </div>
-<p style="opacity:.5;font-size:12px">© 2026 THE ĐocTor • MIZO EARN • 2000 🪙 = 50 💎 = $1</p>
+<p style="opacity:.5;font-size:12px">© 2026 THE DocTor • 2000 🪙 = 50 💎 = $1</p>
 
 <script>
 let bal = parseInt(localStorage.getItem('mizo_coins') || '0');
@@ -124,42 +124,42 @@ function updateUI(){
 function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>{ t.style.display='none'; },2000); }
 function login(){
   let n=document.getElementById('userName').value.trim();
-  if(!n){ alert('I hming dah phawt rawh!'); return; }
+  if(!n){ alert('Please enter your name!'); return; }
   if(!savedName){ savedName=n; localStorage.setItem('mizo_name',n); bal+=400; localStorage.setItem('mizo_coins',bal); showToast('+400 🪙 Login Bonus!'); }
-  else showToast('I login tawh! '+savedName);
+  else showToast('Already logged in! '+savedName);
   updateUI();
 }
 function claim(key,amt,btnId){
-  if(claimed[key]){ alert('I claim tawh!'); return; }
+  if(claimed[key]){ alert('Already claimed!'); return; }
   claimed[key]=true; localStorage.setItem('mizo_claimed',JSON.stringify(claimed));
   bal+=amt; localStorage.setItem('mizo_coins',bal);
   showToast('+'+amt+' 🪙 = '+Math.floor(amt/40)+' 💎');
   updateUI();
 }
 function shareWA(){
-  let txt = "THE DocTor YouTube Subscribe la, Coins hlawh rawh! 2000 Coins = 50 Diamond = $1! Ka link ah lut rawh: " + window.location.href;
+  let txt = "THE DocTor YouTube Subscribe & Earn! 2000 Coins = 50 Diamond = $1! Join here: " + window.location.href;
   window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
 }
 function withdraw(){
-  if(!savedName){ alert('Login phawt rawh!'); return; }
+  if(!savedName){ alert('Please Login first!'); return; }
   let pay=document.getElementById('payId').value.trim();
-  if(!pay){ alert('UPI ID / MLBB ID dah rawh!'); return; }
-  if(bal < 2000){ document.getElementById('withdrawMsg').innerText='❌ A la tlem! '+bal+' / 2000 🪙 i la nei. $1 thlen nan '+ (2000-bal) +' 🪙 i la mamawh!'; return; }
+  if(!pay){ alert('Enter UPI ID / MLBB ID!'); return; }
+  if(bal < 2000){ document.getElementById('withdrawMsg').innerText='❌ Not enough! You have '+bal+' / 2000 🪙. You need '+ (2000-bal) +' 🪙 more for $1!'; return; }
   bal-=2000; localStorage.setItem('mizo_coins',bal);
   let method=document.getElementById('payMethod').value;
-  document.getElementById('withdrawMsg').innerText='✅ Withdraw Success! 2000 🪙 = 50 💎 = $1 chu '+method+' ('+pay+') ah thawn a ni ang! 24hrs chhungin a lut ang.';
+  document.getElementById('withdrawMsg').innerText='✅ Withdraw Success! 2000 🪙 = 50 💎 = $1 will be sent to '+method+' ('+pay+') within 24hrs!';
   showToast('✅ $1 Withdraw!');
   updateUI();
 }
 function withdrawAll(){
-  if(bal < 2000){ alert('2000 🪙 i tlin phawt a ngai!'); return; }
+  if(bal < 2000){ alert('You need 2000 🪙 first!'); return; }
   let pay=document.getElementById('payId').value.trim();
-  if(!pay){ alert('UPI ID dah rawh!'); return; }
+  if(!pay){ alert('Enter UPI ID!'); return; }
   let dollars = Math.floor(bal/2000);
   let used = dollars*2000;
   let diamonds = dollars*50;
   bal-=used; localStorage.setItem('mizo_coins',bal);
-  document.getElementById('withdrawMsg').innerText='✅ $'+dollars+' = '+diamonds+' 💎 Withdraw Success! '+pay+' ah thawn a ni ang!';
+  document.getElementById('withdrawMsg').innerText='✅ $'+dollars+' = '+diamonds+' 💎 Withdraw Success! Will be sent to '+pay+'!';
   showToast('✅ $'+dollars+' Withdraw!');
   updateUI();
 }
