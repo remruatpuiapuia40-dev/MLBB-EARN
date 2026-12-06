@@ -7,49 +7,48 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Arial;background:#070b18;color:white;text-align:center;padding-bottom:30px}
-.header{background:linear-gradient(90deg,#ff0055,#7b00ff,#00c6ff);padding:25px 10px;box-shadow:0 5px 20px rgba(255,0,85,.5)}
-.logo{font-size:55px;background:linear-gradient(180deg,#ffd700,#ff8c00);width:90px;height:90px;line-height:90px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 25px #ffd700;border:3px solid white}
-.header b{font-size:28px;letter-spacing:2px;text-shadow:0 2px 10px black}
-.header p{margin:5px;opacity:.9;font-size:13px}
-.card{background:linear-gradient(145deg,#1a2033,#222a4a);margin:15px;padding:20px;border-radius:20px;border:1px solid #333f6b;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.balance{font-size:32px;color:#ffd700;font-weight:bold;margin:10px 0}
-.balance span{font-size:16px;color:white}
-input{padding:14px;width:92%;border-radius:12px;border:2px solid #444;background:#0a0e1a;color:white;margin:10px 0;font-size:16px;text-align:center;outline:none}
-input:focus{border-color:#ffd700}
-.btn{background:linear-gradient(90deg,#ffd700,#ff8c00);color:black;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0;box-shadow:0 5px 15px rgba(255,180,0,.4)}
+.header{background:linear-gradient(90deg,#ff0055,#7b00ff,#00c6ff);padding:25px 10px}
+.logo{font-size:55px;background:linear-gradient(180deg,#ffd700,#ff8c00);width:90px;height:90px;line-height:90px;border-radius:50%;margin:0 auto 10px;border:3px solid white;box-shadow:0 0 25px #ffd700}
+.header b{font-size:28px;letter-spacing:2px}
+.card{background:linear-gradient(145deg,#1a2033,#222a4a);margin:15px;padding:20px;border-radius:20px;border:1px solid #333f6b}
+.balance{font-size:34px;color:#ffd700;font-weight:bold}
+input{padding:14px;width:92%;border-radius:12px;border:2px solid #444;background:#0a0e1a;color:white;margin:10px 0;font-size:16px;text-align:center}
+.btn{background:linear-gradient(90deg,#ffd700,#ff8c00);color:black;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0}
 .btn2{background:#00c853;color:white;padding:10px 20px;border:none;border-radius:20px;font-weight:bold}
+.btn2:disabled{background:#555;color:#aaa}
 .task{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;display:flex;justify-content:space-between;align-items:center;border-left:4px solid #ffd700;text-align:left}
-.task small{opacity:.7;display:block}
-.badge{background:#ff0055;color:white;padding:3px 8px;border-radius:10px;font-size:11px}
-.live{background:#00c853;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block}
+.live{background:#00c853;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00c853;padding:12px 20px;border-radius:20px;font-weight:bold;display:none;z-index:99;box-shadow:0 5px 20px black}
 </style>
 </head>
 <body>
+<div id="toast" class="toast">+10 💎</div>
 <div class="header">
 <div class="logo">💎</div>
 <b>MLBB EARN</b>
 <p>⭐ Mizoram's No.1 Diamond Earning App ⭐</p>
-<span class="live">● 1,284 ONLINE</span>
+<span class="live">● <span id="online">1284</span> ONLINE</span>
 </div>
 
 <div class="card">
 <h2 style="margin:0;color:#ffd700">🎁 FREE DIAMONDS 🎁</h2>
-<p style="opacity:.8">Tasks ti la, Diamonds la rawh!</p>
-<div class="balance">0 <span>Diamonds 💎</span></div>
-<p>Progress: 0 / 500 💎</p>
-<div style="background:#333;height:10px;border-radius:10px;overflow:hidden"><div style="background:#ffd700;width:0%;height:10px"></div></div>
-<input type="text" placeholder="🎮 MLBB ID dah rawh">
+<p id="welcome" style="opacity:.8">Tasks ti la, Diamonds la rawh!</p>
+<div class="balance"><span id="bal">0</span> <span style="font-size:16px;color:white">Diamonds 💎</span></div>
+<p>Progress: <span id="progText">0 / 500</span> 💎</p>
+<div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
+<input type="text" id="mlbbId" placeholder="🎮 MLBB ID dah rawh">
 <br>
-<button class="btn">🎮 LOGIN NOW</button>
+<button class="btn" onclick="login()">🎮 LOGIN NOW</button>
 <p style="font-size:12px;opacity:.6">Login veleh 10 Diamonds FREE!</p>
 </div>
 
 <div class="card">
 <h2 style="margin:0">📋 Daily Tasks</h2>
-<div class="task"><div><b>📺 Video En</b><small>30 sec en = 10 💎</small></div><button class="btn2">Claim</button></div>
-<div class="task"><div><b>👥 Thian Invite</b><small>Mi 1 invite = 50 💎</small></div><button class="btn2">Claim</button></div>
-<div class="task"><div><b>✅ Daily Login</b><span class="badge">HOT</span><small>Nitin login = 5 💎</small></div><button class="btn2">Claim</button></div>
-<div class="task"><div><b>📱 App Download</b><small>App download = 100 💎</small></div><button class="btn2">Claim</button></div>
+<div class="task"><div><b>📺 Video En</b><br><small>30 sec en = 10 💎</small></div><button class="btn2" id="btn-video" onclick="claim('video',10,'btn-video')">Claim</button></div>
+<div class="task"><div><b>👥 Thian Invite</b><br><small>Mi 1 invite = 50 💎</small></div><button class="btn2" id="btn-invite" onclick="claim('invite',50,'btn-invite')">Claim</button></div>
+<div class="task"><div><b>✅ Daily Login</b><br><small>Nitin login = 5 💎</small></div><button class="btn2" id="btn-login" onclick="claim('loginTask',5,'btn-login')">Claim</button></div>
+<div class="task"><div><b>📱 App Download</b><br><small>App download = 100 💎</small></div><button class="btn2" id="btn-app" onclick="claim('app',100,'btn-app')">Claim</button></div>
+<button class="btn" onclick="resetTasks()" style="background:#333;color:white;font-size:14px;padding:10px">🔄 Tasks Reset (Test nan)</button>
 </div>
 
 <div class="card">
@@ -61,10 +60,31 @@ input:focus{border-color:#ffd700}
 
 <div class="card">
 <h2 style="margin:0">💎 Withdraw</h2>
-<p>Minimum: 500 Diamonds = 50 MLBB Diamonds</p>
-<button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white">💸 Withdraw Now</button>
+<p>Minimum: 500 Diamonds</p>
+<p id="withdrawMsg" style="color:#ffd700"></p>
+<button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">💸 Withdraw Now</button>
 </div>
-
 <p style="opacity:.5;font-size:12px">© 2026 MLBB EARN • Made in Mizoram ❤️</p>
-</body>
-</html>
+
+<script>
+let bal = parseInt(localStorage.getItem('mlbb_bal') || '0');
+let claimed = JSON.parse(localStorage.getItem('mlbb_claimed') || '{}');
+let savedId = localStorage.getItem('mlbb_id') || '';
+
+function updateUI(){
+  document.getElementById('bal').innerText = bal;
+  document.getElementById('progText').innerText = bal + ' / 500';
+  document.getElementById('progBar').style.width = Math.min(bal/500*100,100) + '%';
+  if(savedId) document.getElementById('welcome').innerText = 'Welcome back! ID: ' + savedId + ' 👋';
+  if(savedId) document.getElementById('mlbbId').value = savedId;
+  // claimed buttons disable
+  for(let k in claimed){ let b=document.getElementById('btn-'+k); if(b){ b.disabled=true; b.innerText='✓ Done'; } }
+}
+function showToast(msg){
+  let t=document.getElementById('toast'); t.innerText=msg; t.style.display='block';
+  setTimeout(()=>{ t.style.display='none'; },2000);
+}
+function login(){
+  let id=document.getElementById('mlbbId').value.trim();
+  if(!id){ alert('MLBB ID dah phawt rawh!'); return; }
+  if(!
