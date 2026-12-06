@@ -30,77 +30,77 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 </style>
 </head>
 <body>
-<div id="toast" class="toast">+400 Coins</div>
+<div id="toast" class="toast">+20 Coins</div>
 <div class="header">
 <div class="logo">🥋</div>
 <b>THE DocTor</b>
-<p>⭐ Chou & Paquito Main! Subscribe & Earn Coins! ⭐</p>
+<p>Chou & Paquito Main! Subscribe & Earn Coins!</p>
 <span class="live">● <span id="online">1284</span> ONLINE</span>
 </div>
 
 <div class="card">
-<div class="rate">🪙 2000 Coins = 💎 50 Diamond = 💵 $1 Dollar</div>
-<h2 style="margin:0;color:#ffd700">💰 Your Balance</h2>
-<div class="balance"><span id="bal">0</span> Coins 🪙</div>
+<div class="rate">2000 Coins = 50 Diamond = $1 Dollar</div>
+<h2 style="margin:0;color:#ffd700">Your Balance</h2>
+<div class="balance"><span id="bal">0</span> Coins</div>
 <div class="convertBox">
-<div><small>🪙 COINS</small><b id="cCoins">0</b></div>
-<div><small>💎 DIAMOND</small><b id="cDiamond">0</b></div>
-<div><small>💵 DOLLAR</small><b id="cDollar">$0.00</b></div>
+<div><small>COINS</small><b id="cCoins">0</b></div>
+<div><small>DIAMOND</small><b id="cDiamond">0</b></div>
+<div><small>DOLLAR</small><b id="cDollar">$0.00</b></div>
 </div>
 <p>Progress: <span id="progText">0 / 2000</span> Coins to $1</p>
 <div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBar" style="background:#ffd700;width:0%;height:12px;transition:0.5s"></div></div>
 <input type="text" id="userName" placeholder="Enter Your Name / YouTube Name">
 <br>
-<button class="btn" onclick="login()">LOGIN - FREE 400 Coins</button>
-<p id="welcome" style="font-size:13px;opacity:.8">Get 400 Coins FREE on Login! ( = 10 Diamond )</p>
+<button class="btn" onclick="login()">LOGIN - FREE 20 Coins</button>
+<p id="welcome" style="font-size:13px;opacity:.8">Get 20 Coins FREE on Login!</p>
 </div>
 
 <div class="card">
-<h2 style="margin:0">▶️ YouTube Tasks - The DocTor</h2>
-<div class="warn">⚠️ NO CHEATING! You must open YouTube first. Wait 30 seconds to Claim!</div>
+<h2 style="margin:0">YouTube Tasks - The DocTor</h2>
+<div class="warn">NO CHEATING! You must open YouTube first. Wait 30 seconds to Claim!</div>
 <div class="step"><b>How to Claim:</b><br>1. Tap YouTube link & Subscribe / Like / Watch<br>2. Wait 30 seconds<br>3. Enter your YouTube Name & Tap Claim!</div>
 <input type="text" id="ytName" placeholder="Enter Your YouTube Name (Example: @YourName)">
 
 <div class="task">
-<b>1. Subscribe - The DocTor</b><br><small>Subscribe = 800 Coins (20 Diamond)</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub')">▶️ Open YouTube - Subscribe</a><br>
+<b>1. Subscribe - The DocTor</b><br><small>Subscribe = 100 Coins</small><br>
+<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub')">Open YouTube - Subscribe</a><br>
 <span id="timer-sub" style="font-size:13px;color:#ffd700"></span><br>
-<button class="btn2" id="btn-sub" onclick="claim('sub',800,'btn-sub')" disabled>Locked - Wait 30s - Claim 800 Coins</button>
+<button class="btn2" id="btn-sub" onclick="claim('sub',100,'btn-sub')" disabled>Locked - Wait 30s - Claim 100 Coins</button>
 </div>
 
 <div class="task">
-<b>2. Like Video</b><br><small>Like = 400 Coins (10 Diamond)</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like')">▶️ Open YouTube - Like</a><br>
+<b>2. Like Video</b><br><small>Like = 10 Coins</small><br>
+<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like')">Open YouTube - Like</a><br>
 <span id="timer-like" style="font-size:13px;color:#ffd700"></span><br>
-<button class="btn2" id="btn-like" onclick="claim('like',400,'btn-like')" disabled>Locked - Wait 30s - Claim 400 Coins</button>
+<button class="btn2" id="btn-like" onclick="claim('like',10,'btn-like')" disabled>Locked - Wait 30s - Claim 10 Coins</button>
 </div>
 
 <div class="task">
-<b>3. Watch Shorts</b><br><small>Watch Short = 400 Coins (10 Diamond)</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short')">▶️ Watch Shorts</a><br>
+<b>3. Watch Shorts</b><br><small>Watch Short = 50 Coins</small><br>
+<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short')">Watch Shorts</a><br>
 <span id="timer-short" style="font-size:13px;color:#ffd700"></span><br>
-<button class="btn2" id="btn-short" onclick="claim('short',400,'btn-short')" disabled>Locked - Wait 30s - Claim 400 Coins</button>
+<button class="btn2" id="btn-short" onclick="claim('short',50,'btn-short')" disabled>Locked - Wait 30s - Claim 50 Coins</button>
 </div>
 
 <div class="task">
-<b>4. Comment</b><br><small>Comment = 400 Coins (10 Diamond)</small><br>
-<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('comment')">▶️ Comment on YouTube</a><br>
+<b>4. Comment</b><br><small>Comment = 10 Coins</small><br>
+<a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('comment')">Comment on YouTube</a><br>
 <span id="timer-comment" style="font-size:13px;color:#ffd700"></span><br>
-<button class="btn2" id="btn-comment" onclick="claim('comment',400,'btn-comment')" disabled>Locked - Wait 30s - Claim 400 Coins</button>
+<button class="btn2" id="btn-comment" onclick="claim('comment',10,'btn-comment')" disabled>Locked - Wait 30s - Claim 10 Coins</button>
 </div>
 
 <div class="task">
-<b>5. Share on WhatsApp</b><br><small>Share = 400 Coins</small><br>
+<b>5. Share on WhatsApp</b><br><small>Share = 20 Coins</small><br>
 <button class="btn2" id="btn-share" onclick="shareWA()">Share on WhatsApp</button>
-<button class="btn2" id="btn-shareClaim" onclick="claim('share',400,'btn-shareClaim')" style="background:#00c853;margin-top:5px">I Shared - Claim 400 Coins</button>
+<button class="btn2" id="btn-shareClaim" onclick="claim('share',20,'btn-shareClaim')" style="background:#00c853;margin-top:5px">I Shared - Claim 20 Coins</button>
 </div>
 
-<p style="font-size:13px;opacity:.8">Complete All: <b>2400 Coins = 60 Diamond = $1.20</b> You Get!</p>
+<p style="font-size:13px;opacity:.8">Complete All: <b>210 Coins</b> - Subscribe 100 + Like 10 + Short 50 + Comment 10 + Share 20 + Login 20 = 210 Coins</p>
 <button class="btn" onclick="resetTasks()" style="background:#333;color:white;font-size:14px;padding:10px">Reset Tasks (For Test)</button>
 </div>
 
 <div class="card">
-<h2 style="margin:0">💵 Withdraw</h2>
+<h2 style="margin:0">Withdraw</h2>
 <p><b>2000 Coins = 50 Diamond = $1</b></p>
 <select id="payMethod">
 <option value="UPI">UPI / GPay / PhonePe - Dollar</option>
@@ -112,7 +112,7 @@ input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;bac
 <button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:white" onclick="withdraw()">Withdraw $1 (2000 Coins)</button>
 <button class="btn" style="background:#333;color:white;font-size:14px" onclick="withdrawAll()">Withdraw All</button>
 </div>
-<p style="opacity:.5;font-size:12px">© 2026 THE DocTor • 2000 Coins = 50 Diamond = $1 • Anti-Cheat System</p>
+<p style="opacity:.5;font-size:12px">© 2026 THE DocTor • 2000 Coins = 50 Diamond = $1</p>
 
 <script>
 let bal = parseInt(localStorage.getItem('mizo_coins') || '0');
@@ -125,4 +125,74 @@ function updateUI(){
   document.getElementById('cDollar').innerText = '$' + (bal/2000).toFixed(2);
   document.getElementById('progText').innerText = bal + ' / 2000';
   document.getElementById('progBar').style.width = Math.min(bal/2000*100,100) + '%';
-  if(savedName){ document.getElementById('welcome').innerText = 'Welcome back! ' + savedName + ' | $' + (
+  if(savedName){ document.getElementById('welcome').innerText = 'Welcome back! ' + savedName + ' | $' + (bal/2000).toFixed(2) + ' | ' + Math.floor(bal/40) + ' Diamond'; document.getElementById('userName').value = savedName; }
+  for(let k in claimed){ let b=document.getElementById('btn-'+k); if(b){ b.disabled=true; b.innerText='Done - Claimed'; } }
+}
+function showToast(m){ let t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>{ t.style.display='none'; },2000); }
+function login(){
+  let n=document.getElementById('userName').value.trim();
+  if(!n){ alert('Please enter your name!'); return; }
+  if(!savedName){ savedName=n; localStorage.setItem('mizo_name',n); bal+=20; localStorage.setItem('mizo_coins',bal); showToast('+20 Coins Login Bonus!'); }
+  else showToast('Already logged in! '+savedName);
+  updateUI();
+}
+function startTimer(key){
+  let btn = document.getElementById('btn-'+key);
+  let timerEl = document.getElementById('timer-'+key);
+  if(claimed[key]) return;
+  let sec = 30;
+  btn.disabled = true;
+  timerEl.innerText = 'Please open YouTube & wait... ' + sec + 's';
+  let iv = setInterval(()=>{
+    sec--;
+    timerEl.innerText = 'Please wait... ' + sec + 's left';
+    if(sec<=0){
+      clearInterval(iv);
+      timerEl.innerText = 'You can Claim now!';
+      btn.disabled = false;
+      btn.innerText = btn.innerText.replace('Locked - Wait 30s - ','Claim ');
+    }
+  },1000);
+}
+function claim(key,amt,btnId){
+  let yt = document.getElementById('ytName').value.trim();
+  if(!yt){ alert('Please enter your YouTube Name first! Required for verification.'); return; }
+  if(claimed[key]){ alert('Already claimed!'); return; }
+  claimed[key]=true; localStorage.setItem('mizo_claimed',JSON.stringify(claimed));
+  bal+=amt; localStorage.setItem('mizo_coins',bal);
+  showToast('+'+amt+' Coins');
+  updateUI();
+}
+function shareWA(){
+  let txt = "THE DocTor YouTube Subscribe & Earn! 2000 Coins = 50 Diamond = $1! Join here: " + window.location.href;
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+}
+function withdraw(){
+  if(!savedName){ alert('Please Login first!'); return; }
+  let pay=document.getElementById('payId').value.trim();
+  if(!pay){ alert('Enter UPI ID / MLBB ID!'); return; }
+  if(bal < 2000){ document.getElementById('withdrawMsg').innerText='Not enough! You have '+bal+' / 2000 Coins. You need '+ (2000-bal) +' Coins more for $1!'; return; }
+  bal-=2000; localStorage.setItem('mizo_coins',bal);
+  let method=document.getElementById('payMethod').value;
+  document.getElementById('withdrawMsg').innerText='Withdraw Request Received! 2000 Coins = 50 Diamond = $1 will be checked & sent to '+method+' ('+pay+') within 24hrs. YouTube: '+document.getElementById('ytName').value;
+  showToast('$1 Withdraw Request!');
+  updateUI();
+}
+function withdrawAll(){
+  if(bal < 2000){ alert('You need 2000 Coins first!'); return; }
+  let pay=document.getElementById('payId').value.trim();
+  if(!pay){ alert('Enter UPI ID!'); return; }
+  let dollars = Math.floor(bal/2000);
+  let used = dollars*2000;
+  let diamonds = dollars*50;
+  bal-=used; localStorage.setItem('mizo_coins',bal);
+  document.getElementById('withdrawMsg').innerText='$'+dollars+' = '+diamonds+' Diamond Withdraw Request! Will be checked & sent to '+pay+'!';
+  showToast('$'+dollars+' Withdraw!');
+  updateUI();
+}
+function resetTasks(){ claimed={}; localStorage.setItem('mizo_claimed','{}'); location.reload(); }
+setInterval(()=>{ document.getElementById('online').innerText = 1200 + Math.floor(Math.random()*200); },3000);
+updateUI();
+</script>
+</body>
+</html>
