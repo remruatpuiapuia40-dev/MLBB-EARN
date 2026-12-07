@@ -1,103 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="monetag" content="1aae80c0a34f6a97a3ebbc7bc0f1f8ef">
-<title>Daily Rewards - Earn Coins</title>
+<html lang="en"><head>
+<meta name="monetag" content="1aae80c36bf231980d0c0d94717d038b">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>THE DocTor - Earn Coins</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0f172a;color:white;padding:15px}
-  .header{background:#1e293b;padding:20px;border-radius:15px;text-align:center;margin-bottom:15px}
-  .header h1{color:#facc15;font-size:28px}
-  .balance{background:linear-gradient(135deg,#f59e0b,#ef4444);padding:20px;border-radius:15px;text-align:center;margin-bottom:15px}
-  .balance h2{font-size:14px;opacity:0.9}
-  .balance .coins{font-size:42px;font-weight:bold}
-  .card{background:#1e293b;padding:20px;border-radius:15px;margin-bottom:15px}
-  .card h3{margin-bottom:10px}
-  .card p{color:#94a3b8;font-size:14px;line-height:1.6}
-  .btn{width:100%;padding:15px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-  .btn-watch{background:#22c55e;color:white}
-  .btn-claim{background:#facc15;color:black}
-  .btn:disabled{opacity:0.5;cursor:not-allowed}
-  .timer{font-size:28px;text-align:center;margin:10px 0;color:#facc15;font-weight:bold}
-  .howto{background:#1e293b;padding:20px;border-radius:15px}
-  .howto li{margin-bottom:10px;color:#cbd5e1;font-size:14px;line-height:1.6}
-</style>
-</head>
-<body>
-
-<div class="header">
-  <h1>⭐ Daily Rewards</h1>
-  <p>Watch Ads - Earn Coins - Get Rewards</p>
-</div>
-
-<div class="balance">
-  <h2>YOUR BALANCE</h2>
-  <div class="coins"><span id="coins">0</span> Coins</div>
-  <p>= $<span id="dollars">0.00</span></p>
-</div>
-
-<div class="card">
-  <h3>🎬 Earn 20 Coins</h3>
-  <p>Watch a short ad to earn coins. Claim after watching.</p>
-  <div class="timer" id="timer" style="display:none;">Please wait 8s...</div>
-  <button class="btn btn-watch" id="watchBtn" onclick="watchAd()">▶ Watch Ad - Earn 20 Coins</button>
-  <button class="btn btn-claim" id="claimBtn" onclick="claimCoins()" disabled>🎁 Claim 20 Coins</button>
-  <p style="margin-top:10px;text-align:center;" id="status">Click Watch Ad to start</p>
-</div>
-
-<div class="howto">
-  <h3>📖 How to Earn</h3>
-  <ol>
-    <li><b>1. Click "Watch Ad"</b> - A new ad page will open.</li>
-    <li><b>2. Watch the Ad page for 10 seconds</b> - Do NOT press START or install anything. Just wait.</li>
-    <li><b>3. Go Back to this page</b> - Press the Back button on your phone to return here.</li>
-    <li><b>4. Click "Claim 20 Coins"</b> - Your coins will be added instantly.</li>
-    <li><b>5. Repeat</b> - You can earn again and again.</li>
-  </ol>
-  <p style="margin-top:15px;font-size:13px;color:#94a3b8;">⚠️ Note: If the ad page is blank, just wait 10 seconds and go back. Your click is already counted.</p>
-</div>
-
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial;background:#070b18;color:#fff;text-align:center;padding-bottom:30px}
+.header{background:linear-gradient(90deg,#ff0000,#ff4444,#7b00ff);padding:25px 10px}.logo{font-size:55px;background:red;width:90px;height:90px;line-height:90px;border-radius:50%;margin:0 auto 10px;border:3px solid #fff;box-shadow:0 0 25px red}.header b{font-size:28px;letter-spacing:2px}
+.card{background:linear-gradient(145deg,#1a2033,#222a4a);margin:15px;padding:20px;border-radius:20px;border:1px solid #333f6b}
+.balance{font-size:32px;color:#ffd700;font-weight:bold}.balanceDaily{font-size:32px;color:#00ff88;font-weight:bold}
+.convertBox{display:flex;gap:8px;justify-content:center;margin:12px 0}.convertBox div{flex:1;background:#0f1430;padding:12px 5px;border-radius:15px;border:1px solid #444}.convertBox b{font-size:20px;display:block}.convertBox small{opacity:.7}
+input,select{padding:14px;width:92%;border-radius:12px;border:2px solid #444;background:#0a0e1a;color:#fff;margin:8px 0;font-size:16px;text-align:center}
+.btn{background:linear-gradient(90deg,#ffd700,#ff8c00);color:#000;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0}
+.btnDaily{background:linear-gradient(90deg,#00ff88,#00c853);color:#000;padding:15px;border:none;border-radius:30px;font-size:18px;font-weight:bold;width:95%;margin:8px 0}
+.btn2{background:#ff0000;color:#fff;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;font-size:13px}.btn2:disabled{background:#555;color:#aaa}
+.task{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;border-left:4px solid #ff0000;text-align:left}
+.taskDaily{background:#0f1430;padding:15px;margin:12px 0;border-radius:15px;border-left:4px solid #00ff88;text-align:left}
+.ytBtn{background:#ff0000;color:#fff;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;display:inline-block;text-decoration:none;margin:5px 0}
+.ytBtnDaily{background:#00c853;color:#fff;padding:10px 15px;border:none;border-radius:20px;font-weight:bold;display:inline-block;text-decoration:none;margin:5px 0}
+.live{background:#00c853;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#00c853;padding:12px 20px;border-radius:20px;font-weight:bold;display:none;z-index:99}
+.rate{background:#ffd700;color:#000;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
+.rateDaily{background:#00ff88;color:#000;padding:10px;border-radius:10px;font-weight:bold;margin:10px 0;font-size:15px}
+.step{font-size:13px;opacity:.8;text-align:left;background:#0a0e1a;padding:10px;border-radius:10px;margin:10px 0}
+.warn{background:#ff9800;color:#000;padding:10px;border-radius:10px;font-weight:bold;font-size:13px;margin:10px 0}
+.daily{background:#00c853;color:#fff;padding:10px;border-radius:10px;font-weight:bold;font-size:14px;margin:10px 0}
+.shareBtn{padding:12px 15px;border:none;border-radius:20px;font-weight:bold;font-size:14px;color:#fff;margin:3px 2px;width:90%}
+.tabBtn{padding:14px 0;width:48%;border:none;border-radius:15px;font-size:15px;font-weight:bold;margin:5px .5%;cursor:pointer}
+.tabActive{background:#ffd700;color:#000}.tabActiveDaily{background:#00ff88;color:#000}.tabInactive{background:#333;color:#fff}
+.refBox{background:#0f1430;padding:15px;border-radius:15px;border:2px dashed #ffd700;font-size:22px;font-weight:bold;letter-spacing:2px;margin:10px 0}
+</style></head><body>
+<div id="toast" class="toast">+20 Coins</div>
+<div class="header"><div class="logo">L</div><b>THE DocTor</b><p>Chou and Paquito Main! Subscribe and Earn!</p><span class="live">● <span id="online">1284</span> ONLINE</span></div>
+<div style="padding:10px 8px 0"><button class="tabBtn tabActive" id="tabBtnCoins" onclick="showTab('coins')">COINS - $500</button><button class="tabBtn tabInactive" id="tabBtnDaily" onclick="showTab('daily')">DAILY</button></div>
+<div id="page-coins"><div class="card"><div class="rate">10000 Coins = $1 | MIN $2 | MAX $500</div><h2 style="margin:0;color:#ffd700">Your Coin Balance</h2><div class="balance"><span id="bal">0</span> Coins</div><div class="convertBox"><div><small>COINS</small><b id="cCoins">0</b></div><div><small>DOLLAR</small><b id="cDollar">$0.00</b></div></div><p>Progress: <span id="progText">0 / 20000</span> Coins to $2</p><div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="progBar" style="background:#ffd700;width:0%;height:12px"></div></div><div id="loginStatus" style="background:#ff0000;color:#fff;padding:10px;border-radius:10px;font-weight:bold;font-size:14px;margin:10px 0">NOT LOGGED IN - Please Login!</div><div id="loginForm"><input type="text" id="userName" placeholder="Enter Your Name / YouTube Name"><br><button class="btn" onclick="login()">LOGIN - FREE 20 Coins</button><p id="welcome" style="font-size:13px;opacity:.8">Get 20 Coins FREE!</p></div></div>
+<div class="card"><h2 style="margin:0">REFER - EARN 200 Coins!</h2><p style="font-size:13px;opacity:.8">Invite Friends! You Get 200 Coins, Friend Gets 100 Coins! Max 20 Friends!</p><p>Your Referral Code:</p><div class="refBox" id="myRefCode">DOCTOR-XXXX</div><button class="btn" onclick="shareReferral()">Share My Referral Link</button><p>Friends Invited: <b><span id="refCount">0</span> / 20</b> | Earned: <b><span id="refEarned">0</span> Coins</b></p><p style="font-size:12px;opacity:.7">Friend Used Your Code? Tap Claim To Get +200 Coins!</p><button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:#fff" onclick="addReferral()">My Friend Used My Code - Claim +200 Coins</button><input type="text" id="enterRefCode" placeholder="Enter Friend Referral Code"><button class="btn2" onclick="useReferralCode()">Use Code - Get +100 Coins</button><p id="refMsg" style="font-size:13px;color:#ffd700"></p></div>
+<div class="card"><h2 style="margin:0">YouTube Tasks - Coins</h2><div class="warn">One Time Only! You Can Do These Tasks Only 1 Time!</div><input type="text" id="ytName" placeholder="Enter Your YouTube Name" oninput="saveYT(this.value)"><div class="task"><b>1. Subscribe</b><br><small>100 Coins - One Time Only</small><br><a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','coins')">Open YouTube - Subscribe</a><br><span id="timer-sub-coins" style="color:#ffd700;font-size:13px"></span><br><button class="btn2" id="btn-sub-coins" onclick="claim('sub',100,'btn-sub-coins','coins')" disabled>Locked - Wait 30s - Claim 100 Coins</button></div><div class="task"><b>2. Like Video</b><br><small>10 Coins - One Time Only</small><br><a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','coins')">Open YouTube - Like</a><br><span id="timer-like-coins" style="color:#ffd700;font-size:13px"></span><br><button class="btn2" id="btn-like-coins" onclick="claim('like',10,'btn-like-coins','coins')" disabled>Locked - Wait 30s - Claim 10 Coins</button></div><div class="task"><b>3. Watch Shorts</b><br><small>50 Coins - One Time Only</small><br><a class="ytBtn" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','coins')">Watch Shorts</a><br><span id="timer-short-coins" style="color:#ffd700;font-size:13px"></span><br><button class="btn2" id="btn-short-coins" onclick="claim('short',50,'btn-short-coins','coins')" disabled>Locked - Wait 30s - Claim 50 Coins</button></div><div class="task"><b>4. Share WhatsApp</b><br><small>20 Coins - One Time Only</small><br><span id="shareStatus-shareWA-coins" style="font-size:12px;color:#ffd700">Click Share!</span><br><button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','coins','whatsapp')">Share WhatsApp</button><br><button class="btn2" id="btn-shareWA-coins" onclick="claim('shareWA',20,'btn-shareWA-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button></div><div class="task"><b>5. Share Facebook</b><br><small>20 Coins - One Time Only</small><br><span id="shareStatus-shareFB-coins" style="font-size:12px;color:#ffd700">Click Share!</span><br><button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','coins','facebook')">Share Facebook</button><br><button class="btn2" id="btn-shareFB-coins" onclick="claim('shareFB',20,'btn-shareFB-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button></div><div class="task"><b>6. Share Instagram</b><br><small>20 Coins - One Time Only</small><br><span id="shareStatus-shareIG-coins" style="font-size:12px;color:#ffd700">Click Share!</span><br><button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','coins','instagram')">Share Instagram</button><br><button class="btn2" id="btn-shareIG-coins" onclick="claim('shareIG',20,'btn-shareIG-coins','coins')" disabled>Locked - Share First - Claim 20 Coins</button></div></div>
+<div class="card"><h2 style="margin:0">Withdraw Coins</h2><p><b>10000 Coins = $1</b></p><div style="background:#ffd700;color:#000;padding:10px;border-radius:10px;font-weight:bold;font-size:14px;margin:10px 0">MINIMUM: $2 (20000 Coins) | MAXIMUM: $500 (5000000 Coins) Per Withdraw</div><select id="payMethod"><option value="UPI">UPI / GPay / PhonePe</option><option value="PayPal">PayPal</option><option value="Bank">Bank Transfer</option></select><select id="withdrawAmount"><option value="20000">$2 - 20000 Coins</option><option value="50000">$5 - 50000 Coins</option><option value="100000">$10 - 100000 Coins</option><option value="500000">$50 - 500000 Coins</option><option value="1000000">$100 - 1000000 Coins</option><option value="5000000">$500 - 5000000 Coins</option></select><input type="text" id="payId" placeholder="Enter UPI ID / PayPal"><p id="withdrawMsg" style="color:#ffd700"></p><button class="btn" style="background:linear-gradient(90deg,#00c853,#00ff88);color:#fff" onclick="withdraw()">Withdraw Now</button></div></div>
+<div id="page-daily" style="display:none"><div class="card"><div class="rateDaily">DAILY TASKS - Reset Every Day!</div><h2 style="margin:0;color:#00ff88">Daily Rewards</h2><div class="balanceDaily"><span id="balDailyCoins">0</span> Coins Today</div><p style="font-size:13px;opacity:.8">Today: <span id="todayDate"></span> | Ads: <span id="adsLeft">10</span> Left!</p><div id="loginStatusDaily" style="background:#ff0000;color:#fff;padding:10px;border-radius:10px;font-weight:bold;font-size:14px;margin:10px 0">NOT LOGGED IN - Please Login!</div><div id="loginFormDaily"><p style="font-size:13px;opacity:.8">You Are Already Logged In From COINS Tab! Tap Button To Claim Daily Bonus!</p><button class="btnDaily" onclick="loginDaily()">DAILY LOGIN - FREE 20 Coins</button><p id="welcomeDaily" style="font-size:13px;opacity:.8">Get Daily Login Every Day!</p></div></div>
+<div class="card"><h2 style="margin:0;color:#ffd700">Watch Ads - Earn Coins!</h2><div class="daily">1 Ad = 20 Coins | 10 Ads Per Day Only! | Total 200 Coins Daily!</div><div class="step"><b>How to Earn:</b><br>1. Tap Watch Ad<br>2. Ad page will open - Watch for 10s, Do NOT press START!<br>3. Press Back to return here, then tap Claim 20 Coins!</div><p>Ads Watched Today: <b><span id="adsWatched">0</span> / 10</b></p><div style="background:#333;height:12px;border-radius:10px;overflow:hidden"><div id="adsBar" style="background:#ffd700;width:0%;height:12px"></div></div><p style="font-size:13px;opacity:.8">Ads Remaining: <b><span id="adsRemain">10</span></b> | Earned: <b><span id="adsEarned">0</span> Coins</b></p><div id="adsList"></div></div>
+<div class="card"><h2 style="margin:0">Daily Tasks</h2><div class="daily">Do It Daily! It Will Reset Tomorrow!</div><input type="text" id="ytNameDaily" placeholder="Enter Your YouTube Name" oninput="saveYT(this.value)"><div class="taskDaily"><b>1. Daily Watch Shorts</b><br><small>50 Coins - Daily</small><br><a class="ytBtnDaily" href="https://www.youtube.com/@ChouXpaquito/shorts" target="_blank" onclick="startTimer('short','daily')">Watch Shorts</a><br><span id="timer-short-daily" style="font-size:13px;color:#00ff88"></span><br><button class="btn2" id="btn-short-daily" onclick="claimDaily('short')" disabled>Locked - Claim 50 Coins</button></div><div class="taskDaily"><b>2. Daily Like</b><br><small>10 Coins - Daily</small><br><a class="ytBtnDaily" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('like','daily')">Open YouTube - Like</a><br><span id="timer-like-daily" style="font-size:13px;color:#00ff88"></span><br><button class="btn2" id="btn-like-daily" onclick="claimDaily('like')" disabled>Locked - Claim 10 Coins</button></div><div class="taskDaily"><b>3. Daily Subscribe Check</b><br><small>100 Coins - Daily</small><br><a class="ytBtnDaily" href="https://www.youtube.com/@ChouXpaquito" target="_blank" onclick="startTimer('sub','daily')">Open YouTube - Subscribe</a><br><span id="timer-sub-daily" style="font-size:13px;color:#00ff88"></span><br><button class="btn2" id="btn-sub-daily" onclick="claimDaily('sub')" disabled>Locked - Claim 100 Coins</button></div><div class="taskDaily"><b>4. Daily Share WhatsApp</b><br><small>20 Coins - Daily</small><br><span id="shareStatus-shareWA-daily" style="font-size:12px;color:#00ff88">Click Share!</span><br><button class="shareBtn" style="background:#25D366" onclick="shareReal('shareWA','daily','whatsapp')">Share WhatsApp</button><br><button class="btn2" id="btn-shareWA-daily" onclick="claimDaily('shareWA')" disabled>Locked - Claim 20 Coins</button></div><div class="taskDaily"><b>5. Daily Share Facebook</b><br><small>20 Coins - Daily</small><br><span id="shareStatus-shareFB-daily" style="font-size:12px;color:#00ff88">Click Share!</span><br><button class="shareBtn" style="background:#1877F2" onclick="shareReal('shareFB','daily','facebook')">Share Facebook</button><br><button class="btn2" id="btn-shareFB-daily" onclick="claimDaily('shareFB')" disabled>Locked - Claim 20 Coins</button></div><div class="taskDaily"><b>6. Daily Share Instagram</b><br><small>20 Coins - Daily</small><br><span id="shareStatus-shareIG-daily" style="font-size:12px;color:#00ff88">Click Share!</span><br><button class="shareBtn" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)" onclick="shareReal('shareIG','daily','instagram')">Share Instagram</button><br><button class="btn2" id="btn-shareIG-daily" onclick="claimDaily('shareIG')" disabled>Locked - Claim 20 Coins</button></div><p style="font-size:13px;opacity:.8">Daily Total: <b>220 Coins + 200 Ads = 420 Coins</b></p></div></div>
+<p style="opacity:.5;font-size:12px">2026 THE DocTor - COINS - DAILY - REFER 20 - MIN $2 - MAX $500</p>
 <script>
-let coins = parseInt(localStorage.getItem('coins') || '0');
-let canClaim = false;
-function updateUI(){
-  document.getElementById('coins').innerText = coins;
-  document.getElementById('dollars').innerText = (coins * 0.001).toFixed(2);
-}
+const MONETAG_LINK = 'https://uplcm.com/4/12442323';
+let today=new Date().toDateString();
+if((localStorage.getItem('mizo_last_day_daily')||'')!==today){localStorage.setItem('mizo_last_day_daily',today);localStorage.setItem('mizo_claimed_daily','{}');localStorage.setItem('mizo_shared_daily','{}');localStorage.setItem('mizo_login_day_daily','');localStorage.setItem('mizo_daily_coins_today','0');localStorage.setItem('mizo_ads_watched','[]');}
+let bal=parseInt(localStorage.getItem('mizo_coins')||'0');
+let claimed=JSON.parse(localStorage.getItem('mizo_claimed')||'{}'),shared=JSON.parse(localStorage.getItem('mizo_shared')||'{}');
+let claimedDaily=JSON.parse(localStorage.getItem('mizo_claimed_daily')||'{}'),sharedDaily=JSON.parse(localStorage.getItem('mizo_shared_daily')||'{}'),adsWatched=JSON.parse(localStorage.getItem('mizo_ads_watched')||'[]');
+let savedName=localStorage.getItem('mizo_name')||'',savedNameDaily=localStorage.getItem('mizo_name_daily')||'',currentAd=0;
+let savedYT=localStorage.getItem('mizo_yt_name')||'';
+if(!savedYT && savedName) savedYT=savedName;
+if(savedName && !savedNameDaily){savedNameDaily=savedName;localStorage.setItem('mizo_name_daily',savedNameDaily);}
+if(savedNameDaily && !savedName){savedName=savedNameDaily;localStorage.setItem('mizo_name',savedName);}
+let myCode=localStorage.getItem('mizo_my_ref')||'';
+if(!myCode){myCode='DOCTOR-'+Math.floor(1000+Math.random()*9000);localStorage.setItem('mizo_my_ref',myCode);}
+let refCount=parseInt(localStorage.getItem('mizo_ref_count')||'0');
+let refUsed=localStorage.getItem('mizo_ref_used')||'';
+function saveYT(v){savedYT=v.trim();localStorage.setItem('mizo_yt_name',savedYT);let y1=document.getElementById('ytName'),y2=document.getElementById('ytNameDaily');if(y1) y1.value=v; if(y2) y2.value=v;}
+function showToast(t){let e=document.getElementById('toast');e.innerText=t;e.style.display='block';setTimeout(()=>e.style.display='none',2000);}
+function saveBal(){localStorage.setItem('mizo_coins',bal);updateUI();}
+function updateUI(){document.getElementById('bal').innerText=bal;document.getElementById('cCoins').innerText=bal;document.getElementById('cDollar').innerText='$'+(bal/10000).toFixed(2);document.getElementById('progText').innerText=bal+' / 20000';document.getElementById('progBar').style.width=Math.min(100,bal/20000*100)+'%';let dc=parseInt(localStorage.getItem('mizo_daily_coins_today')||'0');document.getElementById('balDailyCoins').innerText=dc;document.getElementById('adsWatched').innerText=adsWatched.length;document.getElementById('adsLeft').innerText=10-adsWatched.length;document.getElementById('adsRemain').innerText=10-adsWatched.length;document.getElementById('adsEarned').innerText=adsWatched.length*20;document.getElementById('adsBar').style.width=(adsWatched.length*10)+'%';document.getElementById('todayDate').innerText=today;updateLoginStatus();updateReferralUI();renderAds();}
+function updateLoginStatus(){let st=document.getElementById('loginStatus'),form=document.getElementById('loginForm');if(savedName){if(st){st.style.background='#00c853';st.innerText='LOGGED IN AS: '+savedName;}if(form)form.style.display='none';}else{if(st){st.style.background='#ff0000';st.innerText='NOT LOGGED IN - Please Login!';}if(form)form.style.display='block';}let stD=document.getElementById('loginStatusDaily'),formD=document.getElementById('loginFormDaily');if(savedNameDaily){if(stD){stD.style.background='#00c853';stD.innerText='LOGGED IN AS: '+savedNameDaily;}if(formD)formD.style.display='none';}else{if(stD){stD.style.background='#ff0000';stD.innerText='NOT LOGGED IN - Please Login In COINS Tab!';}if(formD)formD.style.display='block';}}
+function updateReferralUI(){let e=document.getElementById('myRefCode');if(e)e.innerText=myCode;let rc=document.getElementById('refCount');if(rc)rc.innerText=refCount;let re=document.getElementById('refEarned');if(re)re.innerText=refCount*200;}
+function showTab(t){document.getElementById('page-coins').style.display=t==='coins'?'block':'none';document.getElementById('page-daily').style.display=t==='daily'?'block':'none';document.getElementById('tabBtnCoins').className='tabBtn '+(t==='coins'?'tabActive':'tabInactive');document.getElementById('tabBtnDaily').className='tabBtn '+(t==='daily'?'tabActiveDaily':'tabInactive');}
+function login(){let n=document.getElementById('userName').value.trim();if(!n){alert('Please enter your name!');return;}if(savedName){alert('Already logged in!');return;}savedName=n;savedNameDaily=n;localStorage.setItem('mizo_name',n);localStorage.setItem('mizo_name_daily',n);bal+=20;saveBal();showToast('+20 Coins');updateUI();}
+function loginDaily(){if(!savedNameDaily){alert('Please login in COINS Tab first!');return;}if(localStorage.getItem('mizo_login_day_daily')===today){alert('You already claimed Daily Login today!');return;}localStorage.setItem('mizo_login_day_daily',today);bal+=20;let dc=parseInt(localStorage.getItem('mizo_daily_coins_today')||'0')+20;localStorage.setItem('mizo_daily_coins_today',dc);saveBal();showToast('+20 Coins Daily Login');updateUI();}
+function startTimer(task,tab){let el=document.getElementById('timer-'+task+'-'+tab);let btn=document.getElementById('btn-'+task+'-'+tab);if(!el||!btn)return;if(tab==='coins'&&claimed[task]){btn.innerText='Already Claimed!';btn.disabled=true;return;}if(tab==='daily'&&claimedDaily[task]){btn.innerText='Already Claimed Today!';btn.disabled=true;return;}let s=30;btn.disabled=true;el.innerText='Please wait '+s+'s...';let iv=setInterval(()=>{s--;el.innerText=s>0?'Please wait '+s+'s...':'Ready! Claim Now!';if(s<=0){clearInterval(iv);btn.disabled=false;}},1000);}
+function claim(task,amount,btnId,tab){if(claimed[task]){alert('Already claimed!');return;}claimed[task]=true;localStorage.setItem('mizo_claimed',JSON.stringify(claimed));bal+=amount;saveBal();showToast('+'+amount+' Coins');let b=document.getElementById(btnId);if(b){b.innerText='Claimed +'+amount; b.disabled=true;}updateUI();}
+function claimDaily(task){let map={short:50,like:10,sub:100,shareWA:20,shareFB:20,shareIG:20};let amount=map[task]||0;if(claimedDaily[task]){alert('Already claimed today!');return;}if(task.startsWith('share')&&!sharedDaily[task]){alert('Please Share First!');return;}claimedDaily[task]=true;localStorage.setItem('mizo_claimed_daily',JSON.stringify(claimedDaily));bal+=amount;let dc=parseInt(localStorage.getItem('mizo_daily_coins_today')||'0')+amount;localStorage.setItem('mizo_daily_coins_today',dc);saveBal();showToast('+'+amount+' Coins');let b=document.getElementById('btn-'+task+'-daily');if(b){b.innerText='Claimed +'+amount; b.disabled=true;}updateUI();}
+function shareReal(task,tab,platform){let txt='Join THE DocTor - Earn Coins! '+location.href;if(platform==='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');else if(platform==='facebook')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');else if(platform==='instagram'){navigator.clipboard&&navigator.clipboard.writeText(txt);alert('Link Copied! Paste it on Instagram!');}let el=document.getElementById('shareStatus-'+task+'-'+tab);if(el)el.innerText='Shared! Now you can Claim!';if(tab==='coins'){shared[task]=true;localStorage.setItem('mizo_shared',JSON.stringify(shared));let b=document.getElementById('btn-'+task+'-coins');if(b)b.disabled=false;}else{sharedDaily[task]=true;localStorage.setItem('mizo_shared_daily',JSON.stringify(sharedDaily));let b=document.getElementById('btn-'+task+'-daily');if(b)b.disabled=false;}}
+function shareReferral(){let txt='Join THE DocTor with my code '+myCode+' - Earn Coins! '+location.href;if(navigator.share)navigator.share({text:txt});else{window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}}
+function addReferral(){if(refCount>=20){alert('Max 20 Friends Reached!');return;}refCount++;localStorage.setItem('mizo_ref_count',refCount);bal+=200;saveBal();showToast('+200 Coins Referral');updateUI();}
+function useReferralCode(){let c=document.getElementById('enterRefCode').value.trim().toUpperCase();if(!c){alert('Please enter a Referral Code!');return;}if(refUsed){alert('You already used a Referral Code!');return;}if(c===myCode){alert('You cannot use your own code!');return;}refUsed=c;localStorage.setItem('mizo_ref_used',c);bal+=100;saveBal();showToast('+100 Coins');document.getElementById('refMsg').innerText='Success! +100 Coins Added!';updateUI();}
+function renderAds(){let box=document.getElementById('adsList');if(!box)return;box.innerHTML='';for(let i=1;i<=10;i++){let done=adsWatched.includes(i);let btn=document.createElement('button');btn.className='btnDaily';btn.style.opacity=done?'0.5':'1';btn.innerText=done?'Ad '+i+' - Claimed ✅':'Ad '+i+' - Watch Ad - Earn 20 Coins';btn.onclick=()=>watchDailyAd(i);box.appendChild(btn);}}
+function watchDailyAd(n){if(adsWatched.includes(n))return;window.open(MONETAG_LINK,'_blank');currentAd=n;setTimeout(()=>{if(!adsWatched.includes(n)){adsWatched.push(n);localStorage.setItem('mizo_ads_watched',JSON.stringify(adsWatched));bal+=20;let dc=parseInt(localStorage.getItem('mizo_daily_coins_today')||'0')+20;localStorage.setItem('mizo_daily_coins_today',dc);saveBal();showToast('+20 Coins Ad');updateUI();}},8000);}
+function withdraw(){let amt=parseInt(document.getElementById('withdrawAmount').value);let pay=document.getElementById('payId').value.trim();if(!savedName){alert('Please Login First!');return;}if(!pay){alert('Please enter your UPI ID / PayPal!');return;}if(bal<amt){alert('Not enough coins! You need '+amt+' coins.');return;}bal-=amt;saveBal();document.getElementById('withdrawMsg').innerText='Withdraw Request Sent! '+amt+' Coins ($'+(amt/10000)+') via '+document.getElementById('payMethod').value+'. Please wait 24-48 hours.';updateUI();}
+setInterval(()=>{let o=document.getElementById('online');if(o)o.innerText=1200+Math.floor(Math.random()*200);},5000);
+if(savedYT){let y1=document.getElementById('ytName');let y2=document.getElementById('ytNameDaily');if(y1)y1.value=savedYT;if(y2)y2.value=savedYT;}
 updateUI();
-
-function watchAd(){
-  window.open('https://uplcm.com/4/12442323', '_blank');
-  document.getElementById('status').innerText = 'Ad opened. Please wait 8 seconds...';
-  document.getElementById('timer').style.display = 'block';
-  document.getElementById('watchBtn').disabled = true;
-  let sec = 8;
-  document.getElementById('timer').innerText = 'Please wait ' + sec + 's...';
-  let interval = setInterval(()=>{
-    sec--;
-    document.getElementById('timer').innerText = 'Please wait ' + sec + 's...';
-    if(sec <= 0){
-      clearInterval(interval);
-      document.getElementById('timer').style.display = 'none';
-      document.getElementById('claimBtn').disabled = false;
-      canClaim = true;
-      document.getElementById('status').innerText = 'You can now Claim 20 Coins!';
-      document.getElementById('watchBtn').disabled = false;
-    }
-  }, 1000);
-}
-
-function claimCoins(){
-  if(!canClaim) return;
-  coins += 20;
-  localStorage.setItem('coins', coins);
-  updateUI();
-  canClaim = false;
-  document.getElementById('claimBtn').disabled = true;
-  document.getElementById('status').innerText = '✅ +20 Coins Added! Watch again to earn more.';
-}
 </script>
 </body>
 </html>
